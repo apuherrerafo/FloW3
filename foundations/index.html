@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FLOW³ · Fundamentos</title>
+    <link rel="stylesheet" href="/tokens/build/flow3-variables.css" />
+    <link rel="stylesheet" href="/styles/base.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-logo" href="/">FLOW³</a>
+      <nav class="site-nav">
+        <a class="site-nav-link site-nav-link--active" href="/foundations/">Fundamentos</a>
+        <a class="site-nav-link" href="/components/">Componentes</a>
+        <a class="site-nav-link" href="/tokens/">Tokens</a>
+      </nav>
+      <div class="site-header-actions">
+        <span class="site-version">v2.1</span>
+      </div>
+    </header>
+
+    <div class="site-layout">
+      <aside class="sidebar">
+        <div class="sidebar-section-title">Fundamentos</div>
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a class="nav-link nav-link--active" href="/foundations/">
+              <span class="nav-link-num">—</span>
+              Leyes y Principios
+            </a>
+          </li>
+        </ul>
+
+        <div class="sidebar-section-title">Componentes</div>
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a class="nav-link" href="/components/">
+              <span class="nav-link-num">01–08</span>
+              Todas las categorías
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <h1>Fundamentos</h1>
+        <p class="page-intro">
+          Las 3 Leyes y 2 Principios que gobiernan cada valor de FLOW³.
+          Ningún valor es arbitrario: todo está anclado en matemática perceptual
+          y en reglas de gobernanza automatizada.
+        </p>
+
+        <section class="doc-section" aria-labelledby="ley1-heading">
+          <h2 id="ley1-heading">Ley 1 · Progresión perceptual por categoría</h2>
+          <p>
+            Cada dimensión visual usa una progresión matemática distinta para que los
+            saltos se sientan uniformes al ojo humano: spacing, tipografía, radius,
+            sombras, motion y z-index.
+          </p>
+
+          <h3>Spacing · Fibonacci</h3>
+          <table class="tokens-table">
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>Valor</th>
+                <th>Uso típico</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>--flow-space-xs</code></td>
+                <td>5px</td>
+                <td>Padding interno mínimo</td>
+              </tr>
+              <tr>
+                <td><code>--flow-space-sm</code></td>
+                <td>8px</td>
+                <td>Padding en componentes</td>
+              </tr>
+              <tr>
+                <td><code>--flow-space-md</code></td>
+                <td>13px</td>
+                <td>Gap entre elementos</td>
+              </tr>
+              <tr>
+                <td><code>--flow-space-xl</code></td>
+                <td>34px</td>
+                <td>Gap entre secciones</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>Tipografía · Minor Third fluida</h3>
+          <p>
+            La escala de texto combina Minor Third con <code>clamp()</code> para ofrecer
+            8 niveles útiles sin saltos bruscos. FLOW³ expone alias semánticos para
+            títulos y cuerpo de texto.
+          </p>
+        </section>
+
+        <section class="doc-section" aria-labelledby="ley2-heading">
+          <h2 id="ley2-heading">Ley 2 · Coherencia fractal + Gestalt</h2>
+          <p>
+            El spacing interno de un componente siempre es menor o igual al spacing
+            externo que lo separa de otros elementos. La misma proporción que gobierna
+            el padding de un botón gobierna el gap entre secciones de página.
+          </p>
+        </section>
+
+        <section class="doc-section" aria-labelledby="ley3-heading">
+          <h2 id="ley3-heading">Ley 3 · Mutación discreta, no degradación continua</h2>
+          <p>
+            Cuando un componente no tiene espacio suficiente no se comprime: muta a un
+            kit inferior con proporciones intactas. FLOW³ define kits (Alpha, Beta,
+            Delta, etc.) para cada componente crítico.
+          </p>
+        </section>
+
+        <section class="doc-section" aria-labelledby="principios-heading">
+          <h2 id="principios-heading">Principios de gobernanza</h2>
+
+          <h3>Principio 1 · Toda variación es gobernada</h3>
+          <p>
+            Cualquier valor que se salga de las progresiones de Ley 1 debe registrarse
+            como Override con ID y (en L2) fecha de expiración. Un valor hardcodeado
+            sin <code>@override-id</code> es una falla de build.
+          </p>
+
+          <h3>Principio 2 · Gobernanza automatizada</h3>
+          <p>
+            Si una regla no puede verificarse automáticamente, no es una regla.
+            El validador de FLOW³ inspecciona tokens, overrides y componentes antes de
+            aprobar cualquier cambio.
+          </p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
+

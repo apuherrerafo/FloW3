@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FLOW³ · Card Display (Contenedores)</title>
+    <link rel="stylesheet" href="/tokens/build/flow3-variables.css" />
+    <link rel="stylesheet" href="/tokens/build/flow3-docs.css" />
+    <style>
+      /* Solo estilos del demo del componente Card Display */
+      .card-display { display: flex; flex-direction: column; max-width: 375px; background: var(--flow-color-surface-raised); border-radius: var(--flow-radius-lg); box-shadow: var(--flow-shadow-lg); overflow: hidden; }
+      .card-display .image-wrap { position: relative; aspect-ratio: 375 / 235; min-height: 0; overflow: hidden; border-radius: var(--flow-radius-xs) var(--flow-radius-xs) 0 0; }
+      .card-display .image-wrap img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .card-display .card-content { display: flex; flex-direction: column; gap: var(--flow-space-xs); padding: var(--flow-space-lg); }
+      .card-display .card-title { margin: 0; font-size: var(--flow-text-headline); font-weight: 600; line-height: 1.39; letter-spacing: -0.02em; color: var(--flow-color-text-primary); }
+      .card-display .card-subtitle { margin: 0; font-size: var(--flow-text-body-lg); font-weight: 400; line-height: 1.23; color: var(--flow-color-text-secondary); }
+      .card-display .card-mileage { margin: 0; font-size: var(--flow-text-body-lg); font-weight: 500; line-height: 1.23; color: var(--flow-color-text-secondary); }
+      .card-display .price-block { display: flex; align-items: center; gap: var(--flow-space-xs); margin-top: var(--flow-space-2xs); }
+      .card-display .price-value { margin: 0; font-size: var(--flow-text-headline); font-weight: 600; line-height: 1.39; letter-spacing: -0.02em; color: var(--flow-color-text-primary); }
+      .card-display .price-label { margin: 0; font-size: var(--flow-text-body-md); font-weight: 400; line-height: 1.23; color: var(--flow-color-text-secondary); }
+    </style>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="logo" href="/components/">FLOW³</a>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Fundamentos</div>
+        <ul class="nav-list"><li class="nav-item"><a class="nav-link nav-link--primary" href="/tokens/preview/">Tokens</a></li></ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Componentes</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link nav-link--primary" href="/components/accionables/">01 · Accionables</a></li>
+          <li class="nav-item"><a class="nav-link nav-link--primary" href="/components/input-captura/">02 · Input / Captura</a></li>
+          <li class="nav-item"><a class="nav-link nav-link--primary" href="/components/navegacionales/">03 · Navegacionales</a></li>
+          <li class="nav-item"><a class="nav-link nav-link--primary" href="/components/informativos/">04 · Informativos</a></li>
+          <li class="nav-item"><a class="nav-link nav-link--primary nav-link--active" href="/components/contenedores/">05 · Contenedores</a></li>
+          <li class="nav-item"><a class="nav-link nav-link--primary" href="/components/transaccionales/">06 · Transaccionales</a></li>
+          <li class="nav-item"><a class="nav-link nav-link--primary" href="/components/overlays-estados/">07 · Overlays / Estados</a></li>
+          <li class="nav-item"><a class="nav-link nav-link--primary" href="/components/animaciones-feedback/">08 · Animaciones / Feedback</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="content">
+      <nav class="breadcrumbs">
+        <a href="/components/">FLOW³</a> · <a href="/components/contenedores/">Contenedores</a> · Card Display
+      </nav>
+      <h1>Card Display</h1>
+      <p class="description">Card de publicación (imagen + contenido). Para listados de ítems con título, subtítulo, métrica y precio. White label; slots para badges y acciones.</p>
+      <div class="badge-row">
+        <span class="badge">Categoría: Contenedores</span>
+        <span class="badge">Tipo: Contenedor</span>
+        <span class="badge">Layer: L2</span>
+      </div>
+
+      <!-- SECCIÓN: Specsheet -->
+      <section class="doc-section" aria-labelledby="specsheet-heading">
+        <h2 id="specsheet-heading">Specsheet</h2>
+        <p class="description">Fuente: Figma node-id=<code>2217-104071</code>. Documenta exactamente lo que existe en Figma.</p>
+        <div class="specsheet-block">
+          <h3>VARIANTES EN FIGMA</h3>
+          <ul class="specsheet-list">
+            <li>Variant=Live, State=Enabled</li>
+            <li>Con/sin GanaYa, Recibe ofertas, Vistas, Activity Counter Like/Share/P2P, Opportunities</li>
+          </ul>
+          <h3>ESTADOS</h3>
+          <ul class="specsheet-list">
+            <li>Default (card completa)</li>
+            <li>Con indicadores (badges) sobre imagen</li>
+            <li>Con acciones (like/share) sobre imagen</li>
+          </ul>
+          <h3>VALORES VISUALES EXACTOS</h3>
+          <table class="tokens-table">
+            <thead><tr><th>Propiedad</th><th>Valor</th></tr></thead>
+            <tbody>
+              <tr><td>Fondo card</td><td>--surfaces/regular → var(--flow-color-surface-raised)</td></tr>
+              <tr><td>Altura card</td><td>470px (aspecto imagen 375×235)</td></tr>
+              <tr><td>Border radius card</td><td>8px (--flow-radius-lg)</td></tr>
+              <tr><td>Border radius imagen</td><td>3px top (--flow-radius-xs)</td></tr>
+              <tr><td>Sombra</td><td>0 5px 13px, 0 13px 21px → --flow-shadow-lg</td></tr>
+              <tr><td>Padding contenido</td><td>15px → --flow-space-lg</td></tr>
+              <tr><td>Título / Precio</td><td>28px Semibold (--flow-text-headline)</td></tr>
+              <tr><td>Subtítulo / KM</td><td>17px (--flow-text-body-lg)</td></tr>
+              <tr><td>Precio label</td><td>13px (--flow-text-body-md)</td></tr>
+            </tbody>
+          </table>
+          <h3>PROPS IMPLÍCITAS</h3>
+          <ul class="specsheet-list">
+            <li>imageSrc, imageAlt, title, subtitle, mileage, priceValue, priceLabel, topLeftSlot, actionsSlot, priceIcon</li>
+          </ul>
+          <h3>NOTAS ESPECIALES</h3>
+          <p>Slots opcionales sobre la imagen (topLeft, actions). Contenedor compuesto: imagen + bloque de texto. Sin tokens L3.</p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: Preview principal -->
+      <section class="doc-section">
+        <h2>Preview</h2>
+        <p>Ejemplo estático del componente con datos de ejemplo.</p>
+        <div class="preview-area">
+          <article class="card-display">
+            <div class="image-wrap">
+              <img src="https://placehold.co/375x235/f5f5f7/6e728c?text=Imagen" alt="Vehículo" loading="lazy" />
+            </div>
+            <div class="card-content">
+              <h2 class="card-title">Marca Año</h2>
+              <p class="card-subtitle">Modelo</p>
+              <p class="card-mileage">00,000 KM</p>
+              <div class="price-block">
+                <p class="price-value">US$ 102,700</p>
+              </div>
+              <p class="price-label">Precio Base</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: Variantes -->
+      <section class="doc-section">
+        <h2>Variantes</h2>
+        <p>Una variante: Display (imagen + contenido). Slots para badges y acciones.</p>
+        <div class="toggle-block">
+          <div class="toggle-tabs" role="tablist">
+            <button class="toggle-tab toggle-tab--active" role="tab" aria-selected="true" aria-controls="preview-variantes" id="tab-preview-variantes">Preview</button>
+            <button class="toggle-tab" role="tab" aria-selected="false" aria-controls="code-variantes" id="tab-code-variantes">Code</button>
+          </div>
+          <div class="toggle-panel" id="preview-variantes" role="tabpanel" aria-labelledby="tab-preview-variantes">
+            <div class="examples-grid">
+              <div class="example-item">
+                <span>Display</span>
+                <article class="card-display">
+                  <div class="image-wrap">
+                    <img src="https://placehold.co/375x235/f5f5f7/6e728c?text=Imagen" alt="Vehículo" loading="lazy" />
+                  </div>
+                  <div class="card-content">
+                    <h2 class="card-title">Marca Año</h2>
+                    <p class="card-subtitle">Modelo</p>
+                    <p class="card-mileage">00,000 KM</p>
+                    <div class="price-block"><p class="price-value">US$ 102,700</p></div>
+                    <p class="price-label">Precio Base</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+          <div class="toggle-panel toggle-panel--hidden" id="code-variantes" role="tabpanel" aria-labelledby="tab-code-variantes" hidden>
+            <div class="code-wrapper">
+              <button type="button" class="copy-btn" aria-label="Copiar código">Copy</button>
+              <pre class="code-block"><code>&lt;CardDisplay
+  imageSrc="https://…"
+  imageAlt="Vehículo"
+  title="Marca Año"
+  subtitle="Modelo"
+  mileage="00,000 KM"
+  priceValue="US$ 102,700"
+  priceLabel="Precio Base"
+/&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: Tamaños -->
+      <section class="doc-section">
+        <h2>Tamaños</h2>
+        <p>Único tamaño en Figma: 375×470px (aspect ratio imagen 375:235). El ancho puede fluir; max-width 375px en la implementación.</p>
+        <div class="toggle-block">
+          <div class="toggle-tabs" role="tablist">
+            <button class="toggle-tab toggle-tab--active" role="tab" aria-selected="true" aria-controls="preview-tamanos" id="tab-preview-tamanos">Preview</button>
+            <button class="toggle-tab" role="tab" aria-selected="false" aria-controls="code-tamanos" id="tab-code-tamanos">Code</button>
+          </div>
+          <div class="toggle-panel" id="preview-tamanos" role="tabpanel" aria-labelledby="tab-preview-tamanos">
+            <div class="examples-grid">
+              <div class="example-item">
+                <span>Default (375px)</span>
+                <article class="card-display">
+                  <div class="image-wrap">
+                    <img src="https://placehold.co/375x235/f5f5f7/6e728c?text=375×235" alt="Placeholder" loading="lazy" />
+                  </div>
+                  <div class="card-content">
+                    <h2 class="card-title">Título</h2>
+                    <p class="price-value">US$ 0</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+          <div class="toggle-panel toggle-panel--hidden" id="code-tamanos" role="tabpanel" aria-labelledby="tab-code-tamanos" hidden>
+            <div class="code-wrapper">
+              <button type="button" class="copy-btn" aria-label="Copiar código">Copy</button>
+              <pre class="code-block"><code>max-width: 375px; aspect-ratio imagen 375/235;</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: Estados -->
+      <section class="doc-section">
+        <h2>Estados</h2>
+        <p>Default, con badges (topLeftSlot), con acciones (actionsSlot).</p>
+        <div class="toggle-block">
+          <div class="toggle-tabs" role="tablist">
+            <button class="toggle-tab toggle-tab--active" role="tab" aria-selected="true" aria-controls="preview-estados" id="tab-preview-estados">Preview</button>
+            <button class="toggle-tab" role="tab" aria-selected="false" aria-controls="code-estados" id="tab-code-estados">Code</button>
+          </div>
+          <div class="toggle-panel" id="preview-estados" role="tabpanel" aria-labelledby="tab-preview-estados">
+            <div class="examples-grid">
+              <div class="example-item">
+                <span>Default</span>
+                <article class="card-display">
+                  <div class="image-wrap"><img src="https://placehold.co/375x235/f5f5f7/6e728c?text=Imagen" alt="Vehículo" loading="lazy" /></div>
+                  <div class="card-content">
+                    <h2 class="card-title">Marca Año</h2>
+                    <p class="card-subtitle">Modelo</p>
+                    <p class="price-value">US$ 102,700</p>
+                    <p class="price-label">Precio Base</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+          <div class="toggle-panel toggle-panel--hidden" id="code-estados" role="tabpanel" aria-labelledby="tab-code-estados" hidden>
+            <div class="code-wrapper">
+              <button type="button" class="copy-btn" aria-label="Copiar código">Copy</button>
+              <pre class="code-block"><code>topLeftSlot / actionsSlot opcionales para badges y contadores</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: En contexto -->
+      <section class="doc-section">
+        <h2>En contexto</h2>
+        <p>Card en listado tipo Subastop (grid de publicaciones).</p>
+        <div class="examples-grid">
+          <div class="example-item" style="max-width: 375px;">
+            <span class="example-label">Listado</span>
+            <article class="card-display">
+              <div class="image-wrap">
+                <img src="https://placehold.co/375x235/f5f5f7/6e728c?text=Auto" alt="Vehículo" loading="lazy" />
+              </div>
+              <div class="card-content">
+                <h2 class="card-title">Toyota Hilux 2021</h2>
+                <p class="card-subtitle">Doble cabina</p>
+                <p class="card-mileage">45,000 KM</p>
+                <div class="price-block"><p class="price-value">US$ 21,300</p></div>
+                <p class="price-label">Precio Base</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: Tokens -->
+      <section class="doc-section">
+        <h2>Tokens usados</h2>
+        <table class="tokens-table">
+          <thead>
+            <tr><th>Token</th><th>Valor</th><th>Descripción</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>--flow-color-surface-raised</code></td><td>neutral-3</td><td>Fondo del card</td></tr>
+            <tr><td><code>--flow-radius-lg</code></td><td>8px</td><td>Borde del card</td></tr>
+            <tr><td><code>--flow-radius-xs</code></td><td>2px</td><td>Esquinas superiores imagen</td></tr>
+            <tr><td><code>--flow-shadow-lg</code></td><td>0 8px 16px …</td><td>Sombra del card</td></tr>
+            <tr><td><code>--flow-space-lg</code></td><td>21px</td><td>Padding del contenido</td></tr>
+            <tr><td><code>--flow-text-headline</code></td><td>clamp(2.07rem…)</td><td>Título y precio</td></tr>
+            <tr><td><code>--flow-text-body-lg</code></td><td>clamp(1rem…)</td><td>Subtítulo y kilometraje</td></tr>
+            <tr><td><code>--flow-text-body-md</code></td><td>clamp(0.83rem…)</td><td>Etiqueta del precio</td></tr>
+            <tr><td><code>--flow-color-text-primary</code></td><td>neutral-12</td><td>Texto principal</td></tr>
+            <tr><td><code>--flow-color-text-secondary</code></td><td>neutral-11</td><td>Texto secundario</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SECCIÓN: Por qué estos valores -->
+      <section class="doc-section">
+        <h2>Por qué estos valores</h2>
+        <p class="description">Cada valor deriva de las Leyes FLOW³. Spacing y radius siguen Fibonacci; tipografía Minor Third; sombra geométrica ×2; color OKLCH. Padding interno (--flow-space-lg) ≤ gap externo típico del grid (--flow-space-xl).</p>
+      </section>
+
+      <!-- SECCIÓN: Props -->
+      <section class="doc-section">
+        <h2>Props</h2>
+        <p>Interface TypeScript. Obligatorios: <code>imageSrc</code>, <code>imageAlt</code>, <code>title</code>, <code>priceValue</code>.</p>
+        <table class="props-table">
+          <thead>
+            <tr><th>Prop</th><th>Tipo</th><th>Default</th><th>Requerido</th><th>Descripción</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>imageSrc</td><td><code>string</code></td><td>—</td><td><span class="prop-required">✓</span></td><td>URL de la imagen</td></tr>
+            <tr><td>imageAlt</td><td><code>string</code></td><td>—</td><td><span class="prop-required">✓</span></td><td>Texto alternativo</td></tr>
+            <tr><td>title</td><td><code>string</code></td><td>—</td><td><span class="prop-required">✓</span></td><td>Título principal</td></tr>
+            <tr><td>priceValue</td><td><code>string</code></td><td>—</td><td><span class="prop-required">✓</span></td><td>Valor del precio</td></tr>
+            <tr><td>subtitle</td><td><code>string</code></td><td>—</td><td>—</td><td>Subtítulo</td></tr>
+            <tr><td>mileage</td><td><code>string</code></td><td>—</td><td>—</td><td>Kilometraje o métrica</td></tr>
+            <tr><td>priceLabel</td><td><code>string</code></td><td>—</td><td>—</td><td>Etiqueta del precio</td></tr>
+            <tr><td>topLeftSlot</td><td><code>ReactNode</code></td><td>—</td><td>—</td><td>Badges sobre imagen (izq)</td></tr>
+            <tr><td>actionsSlot</td><td><code>ReactNode</code></td><td>—</td><td>—</td><td>Acciones sobre imagen (der)</td></tr>
+            <tr><td>priceIcon</td><td><code>ReactNode</code></td><td>—</td><td>—</td><td>Ícono junto al precio</td></tr>
+            <tr><td>className</td><td><code>string</code></td><td>—</td><td>—</td><td>Clase CSS adicional</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SECCIÓN: Guidelines -->
+      <section class="doc-section">
+        <h2>Guidelines</h2>
+        <ul class="guidelines-list">
+          <li>Usar en listados de publicaciones (vehículos, ofertas, productos).</li>
+          <li>Slots <code>topLeftSlot</code> y <code>actionsSlot</code> para badges y contadores sin acoplar marca al componente.</li>
+          <li>Imagen obligatoria con <code>imageAlt</code> descriptivo por accesibilidad.</li>
+          <li class="no">No usar tokens L3 (marca) dentro del componente; el tema inyecta marca fuera.</li>
+          <li class="no">No omitir <code>imageAlt</code> en imágenes con contenido.</li>
+        </ul>
+      </section>
+
+      <!-- SECCIÓN: Accesibilidad -->
+      <section class="doc-section">
+        <h2>Accesibilidad</h2>
+        <h3 style="font-size: var(--flow-text-base); font-weight: 600; margin: var(--flow-space-md) 0 var(--flow-space-xs);">Estructura semántica</h3>
+        <ul class="accessibility-notes">
+          <li>El card usa <code>&lt;article&gt;</code> y <code>&lt;h2&gt;</code> para el título.</li>
+          <li>La imagen debe tener <code>alt</code> descriptivo (nunca vacío si aporta contenido).</li>
+          <li>Slots decorativos sobre la imagen con <code>aria-hidden="true"</code> donde corresponda.</li>
+        </ul>
+        <h3 style="font-size: var(--flow-text-base); font-weight: 600; margin: var(--flow-space-md) 0 var(--flow-space-xs);">Navegación</h3>
+        <p>Si el card es clickeable, debe ser un <code>&lt;a&gt;</code> o un <code>&lt;button&gt;</code> con foco visible (var(--flow-color-border-focus)). No <code>outline: none</code> sin reemplazo.</p>
+      </section>
+
+      <!-- SECCIÓN: Lo que no hacer -->
+      <section class="doc-section">
+        <h2>Lo que no hacer</h2>
+        <p>Antipatrones a evitar con este componente.</p>
+        <ul class="guidelines-list">
+          <li class="no">No usar tokens L3 (--subascars-*, etc.) dentro del componente.</li>
+          <li class="no">No omitir alt en la imagen principal.</li>
+          <li class="no">No hacer el card interactivo con <code>div onClick</code> sin rol y teclado; usar <code>&lt;a&gt;</code> o <code>&lt;button&gt;</code>.</li>
+        </ul>
+      </section>
+
+      <!-- SECCIÓN: Componentes relacionados -->
+      <section class="doc-section">
+        <h2>Componentes relacionados</h2>
+        <p>Otros componentes de la categoría Contenedores.</p>
+        <div class="related-grid">
+          <span class="related-card coming-soon">
+            <span class="related-card-name">Publication / Card / Mini</span>
+            <span class="related-card-desc">Card compacta para listados densos</span>
+            <span class="related-card-badge">Próximamente</span>
+          </span>
+          <span class="related-card coming-soon">
+            <span class="related-card-name">Publication / Card / Opportunity</span>
+            <span class="related-card-desc">Card con foco en oportunidad de compra</span>
+            <span class="related-card-badge">Próximamente</span>
+          </span>
+          <span class="related-card coming-soon">
+            <span class="related-card-name">Publication / Card / CTA</span>
+            <span class="related-card-desc">Card con CTA principal integrado</span>
+            <span class="related-card-badge">Próximamente</span>
+          </span>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      document.addEventListener('click', function (e) {
+        if (!e.target || !e.target.classList || !e.target.classList.contains('copy-btn')) return;
+        var btn = e.target;
+        var wrapper = btn.closest('.code-wrapper');
+        var pre = wrapper ? wrapper.querySelector('.code-block') : null;
+        var code = pre ? pre.querySelector('code') : null;
+        var text = code ? code.textContent : (pre ? pre.textContent : '');
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = 'Copied ✓';
+          btn.classList.add('copied');
+          setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+        });
+      });
+      document.querySelectorAll('.toggle-block').forEach(function (block) {
+        var tabs = block.querySelectorAll('.toggle-tab');
+        var panels = block.querySelectorAll('.toggle-panel');
+        tabs.forEach(function (tab, i) {
+          tab.addEventListener('click', function () {
+            tabs.forEach(function (t) { t.classList.remove('toggle-tab--active'); t.setAttribute('aria-selected', 'false'); });
+            panels.forEach(function (p) { p.classList.add('toggle-panel--hidden'); p.setAttribute('hidden', ''); });
+            tab.classList.add('toggle-tab--active'); tab.setAttribute('aria-selected', 'true');
+            panels[i].classList.remove('toggle-panel--hidden'); panels[i].removeAttribute('hidden');
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

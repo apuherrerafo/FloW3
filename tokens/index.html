@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FLOW³ · Tokens</title>
+    <link rel="stylesheet" href="/tokens/build/flow3-variables.css" />
+    <link rel="stylesheet" href="/styles/base.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-logo" href="/">FLOW³</a>
+      <nav class="site-nav">
+        <a class="site-nav-link" href="/foundations/">Fundamentos</a>
+        <a class="site-nav-link" href="/components/">Componentes</a>
+        <a class="site-nav-link site-nav-link--active" href="/tokens/">Tokens</a>
+      </nav>
+      <div class="site-header-actions">
+        <span class="site-version">v2.1</span>
+      </div>
+    </header>
+
+    <div class="site-layout">
+      <aside class="sidebar">
+        <div class="sidebar-section-title">Tokens</div>
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a class="nav-link nav-link--active" href="/tokens/">
+              <span class="nav-link-num">L1</span>
+              Primitives
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/tokens/">
+              <span class="nav-link-num">L2</span>
+              Semantic
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <h1>Tokens</h1>
+        <p class="page-intro">
+          Explorer de tokens de FLOW³. Los componentes solo consumen tokens L1 y L2;
+          los temas de marca (L3) se aplican por fuera del design system.
+        </p>
+
+        <section class="doc-section" aria-labelledby="tokens-spacing-heading">
+          <h2 id="tokens-spacing-heading">Spacing · Fibonacci (L1)</h2>
+          <table class="tokens-table">
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>Valor</th>
+                <th>Descripción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>--flow-space-xs</code></td>
+                <td>5px</td>
+                <td>Spacing interno mínimo de componente</td>
+              </tr>
+              <tr>
+                <td><code>--flow-space-sm</code></td>
+                <td>8px</td>
+                <td>Padding estándar en componentes</td>
+              </tr>
+              <tr>
+                <td><code>--flow-space-md</code></td>
+                <td>13px</td>
+                <td>Gap entre elementos de UI</td>
+              </tr>
+              <tr>
+                <td><code>--flow-space-xl</code></td>
+                <td>34px</td>
+                <td>Gap entre secciones de página</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="doc-section" aria-labelledby="tokens-typography-heading">
+          <h2 id="tokens-typography-heading">Tipografía · Minor Third</h2>
+          <p>
+            FLOW³ define tokens de texto crudos (<code>--flow-text-*</code>) y alias
+            semánticos (<code>--flow-text-headline</code>, <code>--flow-text-body-md</code>).
+          </p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
+

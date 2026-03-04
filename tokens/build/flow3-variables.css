@@ -1,0 +1,106 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root {
+  --flow-space-3xs: 2px; /** Fibonacci F3 */
+  --flow-space-2xs: 3px; /** Fibonacci F4 */
+  --flow-space-xs: 5px; /** Fibonacci F5 */
+  --flow-space-sm: 8px; /** Fibonacci F6 */
+  --flow-space-md: 13px; /** Fibonacci F7 */
+  --flow-space-lg: 21px; /** Fibonacci F8 */
+  --flow-space-xl: 34px; /** Fibonacci F9 */
+  --flow-space-2xl: 55px; /** Fibonacci F10 */
+  --flow-space-3xl: 89px; /** Fibonacci F11 */
+  --flow-space-touch: 40px; /** Override L1 permanente. Touch target mínimo WCAG 2.5.5. Entre F9=34 y F10=55. */
+  --flow-text-xs: clamp(0.69rem, 0.64rem + 0.22vw, 0.75rem); /** Minor Third fluida — nivel 1 */
+  --flow-text-sm: clamp(0.83rem, 0.76rem + 0.28vw, 0.875rem); /** Minor Third fluida — nivel 2 */
+  --flow-text-base: clamp(1rem, 0.93rem + 0.33vw, 1.125rem); /** Minor Third fluida — nivel 3 */
+  --flow-text-lg: clamp(1.2rem, 1.11rem + 0.4vw, 1.375rem); /** Minor Third fluida — nivel 4 */
+  --flow-text-xl: clamp(1.44rem, 1.33rem + 0.5vw, 1.625rem); /** Minor Third fluida — nivel 5 */
+  --flow-text-2xl: clamp(1.73rem, 1.59rem + 0.6vw, 2rem); /** Minor Third fluida — nivel 6 */
+  --flow-text-3xl: clamp(2.07rem, 1.91rem + 0.72vw, 2.5rem); /** Minor Third fluida — nivel 7 */
+  --flow-text-4xl: clamp(2.49rem, 2.29rem + 0.87vw, 3rem); /** Minor Third fluida — nivel 8 */
+  --flow-radius-none: 0px; /** Sin redondeo */
+  --flow-radius-xs: 2px; /** Fibonacci — mínimo funcional */
+  --flow-radius-sm: 3px; /** Fibonacci */
+  --flow-radius-md: 5px; /** Fibonacci */
+  --flow-radius-lg: 8px; /** Fibonacci */
+  --flow-radius-xl: 13px; /** Fibonacci — máximo para componentes */
+  --flow-radius-full: 9999px; /** Pill. Caso especial semántico. */
+  --flow-shadow-xs: 0 1px 2px oklch(0 0 0 / 0.06); /** Elevación mínima */
+  --flow-shadow-sm: 0 2px 4px oklch(0 0 0 / 0.09); /** Elevación baja */
+  --flow-shadow-md: 0 4px 8px oklch(0 0 0 / 0.13); /** Elevación media — cards, dropdowns */
+  --flow-shadow-lg: 0 8px 16px oklch(0 0 0 / 0.17); /** Elevación alta — modales, popovers */
+  --flow-shadow-xl: 0 16px 32px oklch(0 0 0 / 0.25); /** Elevación máxima — overlays */
+  --flow-duration-fast: 100ms; /** Micro-interacciones, tooltips */
+  --flow-duration-base: 200ms; /** Transiciones estándar */
+  --flow-duration-slow: 350ms; /** Transiciones complejas, modales */
+  --flow-z-base: 0; /** Flujo normal del documento */
+  --flow-z-raised: 10; /** Elementos elevados en contexto */
+  --flow-z-overlay: 100; /** Dropdowns, tooltips anclados */
+  --flow-z-modal: 200; /** Modales y diálogos */
+  --flow-z-toast: 300; /** Notificaciones toast */
+  --flow-z-tooltip: 400; /** Tooltips flotantes */
+  --flow-z-top: 500; /** Máxima prioridad visual */
+  --flow-color-neutral-1: oklch(0.99 0 0); /** Fondo principal de aplicación */
+  --flow-color-neutral-2: oklch(0.97 0 0); /** Fondo de subcomponentes, cards, sidebars */
+  --flow-color-neutral-3: oklch(0.93 0 0); /** Superficie interactiva — estado normal */
+  --flow-color-neutral-4: oklch(0.89 0 0); /** Superficie interactiva — estado hover */
+  --flow-color-neutral-5: oklch(0.85 0 0); /** Superficie interactiva — estado pressed/active */
+  --flow-color-neutral-6: oklch(0.78 0 0); /** Borde tenue, separadores */
+  --flow-color-neutral-7: oklch(0.70 0 0); /** Borde interactivo */
+  --flow-color-neutral-8: oklch(0.60 0 0); /** Borde focus ring — accesibilidad */
+  --flow-color-neutral-9: oklch(0.45 0 0); /** Color sólido — máximo chroma neutro */
+  --flow-color-neutral-10: oklch(0.35 0 0); /** Color sólido oscuro — hover sobre sólido */
+  --flow-color-neutral-11: oklch(0.25 0 0); /** Texto secundario */
+  --flow-color-neutral-12: oklch(0.10 0 0); /** Texto principal — máximo énfasis */
+  --flow-space-component-xs: var(--flow-space-xs); /** Spacing interno mínimo de componente */
+  --flow-space-component-sm: var(--flow-space-sm); /** Spacing interno estándar de componente */
+  --flow-space-component-md: var(--flow-space-md); /** Spacing interno medio de componente */
+  --flow-space-layout-sm: var(--flow-space-lg); /** Gap entre componentes — secciones pequeñas */
+  --flow-space-layout-md: var(--flow-space-xl); /** Gap entre componentes — secciones medias */
+  --flow-space-layout-lg: var(--flow-space-2xl); /** Gap entre secciones de página */
+  --flow-text-display: var(--flow-text-4xl); /** Display — títulos de impacto máximo */
+  --flow-text-headline: var(--flow-text-3xl); /** Headline — títulos de sección principal */
+  --flow-text-title-lg: var(--flow-text-2xl); /** Title large — subtítulos prominentes */
+  --flow-text-title-md: var(--flow-text-xl); /** Title medium — títulos de componente */
+  --flow-text-title-sm: var(--flow-text-lg); /** Title small — labels de sección */
+  --flow-text-body-lg: var(--flow-text-base); /** Body large — texto de lectura principal */
+  --flow-text-body-md: var(--flow-text-sm); /** Body medium — texto de interfaz estándar */
+  --flow-text-label: var(--flow-text-xs); /** Label — etiquetas, badges, metadata */
+  --flow-color-surface-app: var(--flow-color-neutral-1); /** Fondo principal de la aplicación */
+  --flow-color-surface-subtle: var(--flow-color-neutral-2); /** Fondo de cards, sidebars, subcomponentes */
+  --flow-color-surface-raised: var(--flow-color-neutral-3); /** Superficies elevadas sobre el fondo */
+  --flow-color-border-subtle: var(--flow-color-neutral-6); /** Bordes tenues, separadores */
+  --flow-color-border-interactive: var(--flow-color-neutral-7); /** Bordes de inputs y elementos interactivos */
+  --flow-color-border-focus: var(--flow-color-neutral-8); /** Focus ring — accesibilidad obligatoria */
+  --flow-color-text-primary: var(--flow-color-neutral-12); /** Texto principal — máximo énfasis */
+  --flow-color-text-secondary: var(--flow-color-neutral-11); /** Texto secundario, labels, metadata */
+  --flow-color-text-disabled: var(--flow-color-neutral-7); /** Texto deshabilitado */
+  --flow-color-action-bg: var(--flow-color-neutral-9); /** Fondo de botón primario */
+  --flow-color-action-bg-hover: var(--flow-color-neutral-10); /** Fondo de botón primario en hover */
+  --flow-color-action-text: var(--flow-color-neutral-1); /** Text sobre botón primario */
+  --flow-color-action-border: var(--flow-color-neutral-9); /** Borde de elemento de acción */
+  --flow-color-danger-bg: var(--flow-color-neutral-3); /** Fondo de estado danger sutil */
+  --flow-color-danger-text: var(--flow-color-neutral-12); /** Texto de mensaje danger */
+  --flow-color-danger-border: var(--flow-color-neutral-8); /** Borde de estado danger */
+  --flow-color-danger-solid: var(--flow-color-neutral-9); /** Color sólido danger — botón destructivo */
+  --flow-color-success-bg: var(--flow-color-neutral-3); /** Fondo de estado success sutil */
+  --flow-color-success-text: var(--flow-color-neutral-12); /** Texto de mensaje success */
+  --flow-color-success-border: var(--flow-color-neutral-7); /** Borde de estado success */
+  --flow-color-success-solid: var(--flow-color-neutral-9); /** Color sólido success */
+  --flow-color-warning-bg: var(--flow-color-neutral-3); /** Fondo de estado warning sutil */
+  --flow-color-warning-text: var(--flow-color-neutral-12); /** Texto de mensaje warning */
+  --flow-color-warning-border: var(--flow-color-neutral-7); /** Borde de estado warning */
+  --flow-color-warning-solid: var(--flow-color-neutral-9); /** Color sólido warning */
+  --flow-color-muted-bg: var(--flow-color-neutral-3); /** Fondo de elementos deshabilitados o secundarios */
+  --flow-color-muted-text: var(--flow-color-neutral-7); /** Texto muted */
+  --flow-brand-action-bg: var(--flow-color-neutral-9); /** Sobreescribir con color primario de marca */
+  --flow-brand-action-bg-hover: var(--flow-color-neutral-10); /** Sobreescribir con hover del primario de marca */
+  --flow-brand-action-text: var(--flow-color-neutral-1); /** Texto sobre color primario de marca */
+  --flow-brand-action-border: var(--flow-color-neutral-9); /** Borde del color primario de marca */
+  --flow-brand-danger-solid: var(--flow-color-neutral-9); /** Sobreescribir con rojo de marca en OKLCH */
+  --flow-brand-success-solid: var(--flow-color-neutral-9); /** Sobreescribir con verde de marca en OKLCH */
+  --flow-brand-warning-solid: var(--flow-color-neutral-9); /** Sobreescribir con amarillo de marca en OKLCH */
+}

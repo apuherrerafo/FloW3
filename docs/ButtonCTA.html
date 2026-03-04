@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FLOW³ · ButtonCTA · Página Polaris</title>
+    <link rel="stylesheet" href="/tokens/build/flow3-variables.css" />
+    <link rel="stylesheet" href="/tokens/build/flow3-docs.css" />
+    <style>
+      /* Solo estilos específicos de la página ButtonCTA (Polaris) */
+      .preview-small { display: flex; justify-content: center; align-items: center; min-height: 100px; background: var(--flow-color-surface-raised); border-radius: var(--flow-radius-md); padding: var(--flow-space-md); }
+      .controls input[type="text"] { min-width: 160px; }
+      .variant-grid { display: grid; gap: var(--flow-space-lg); }
+      .variant-item { display: flex; flex-direction: column; gap: var(--flow-space-xs); }
+      .examples-row { display: flex; flex-wrap: wrap; gap: var(--flow-space-lg); margin-top: var(--flow-space-md); }
+      .context-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--flow-space-lg); }
+      .context-card { padding: var(--flow-space-lg); background: var(--flow-color-surface-raised); border-radius: var(--flow-radius-lg); border: 1px solid var(--flow-color-border-subtle); display: flex; flex-direction: column; gap: var(--flow-space-sm); }
+      .context-card .title { font-size: var(--flow-text-lg); font-weight: 600; margin-bottom: 0; }
+      .context-card .meta { font-size: var(--flow-text-sm); color: var(--flow-color-text-secondary); }
+      .btn-cta { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--flow-space-xs); padding-block: var(--flow-space-xs); padding-inline: 15px; border-radius: var(--flow-radius-full); border: 1px solid var(--flow-brand-action-text); cursor: pointer; font-size: var(--flow-text-body-md); font-weight: 500; font-family: inherit; line-height: 1.23; letter-spacing: 0.02em; color: var(--flow-brand-action-text); background: transparent; box-shadow: var(--flow-shadow-md); transition: transform var(--flow-duration-fast) ease, box-shadow var(--flow-duration-fast) ease, opacity var(--flow-duration-fast) ease; min-height: var(--flow-space-touch); overflow: hidden; }
+      .btn-cta .gradient-layer { position: absolute; inset: 0; border-radius: var(--flow-radius-full); background-image: linear-gradient(122deg, var(--flow-brand-action-bg), var(--flow-brand-action-bg-hover)); pointer-events: none; }
+      .btn-cta .overlay-layer { position: absolute; inset: 0; border-radius: var(--flow-radius-full); background: linear-gradient(to bottom, oklch(0.99 0 0 / 0.49), oklch(0.1 0 0 / 0.12)); mix-blend-mode: overlay; pointer-events: none; }
+      .btn-cta .content { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: var(--flow-space-xs); }
+      .btn-cta:hover:not(:disabled) { box-shadow: var(--flow-shadow-lg); transform: translateY(-1px); }
+      .btn-cta:active:not(:disabled) { box-shadow: var(--flow-shadow-sm); transform: translateY(0); }
+      .btn-cta:focus-visible { outline: 2px solid var(--flow-color-border-focus); outline-offset: 2px; }
+      .btn-cta:disabled { cursor: not-allowed; opacity: 0.6; }
+      .btn-cta.variant-secondary { color: var(--flow-color-text-primary); background-color: var(--flow-color-surface-raised); border-color: var(--flow-color-border-interactive); box-shadow: var(--flow-shadow-xs); }
+      .btn-cta.variant-secondary .gradient-layer, .btn-cta.variant-secondary .overlay-layer { display: none; }
+      .btn-cta.variant-secondary:hover:not(:disabled) { background-color: var(--flow-color-surface-subtle); border-color: var(--flow-color-border-subtle); }
+      .btn-cta.size-sm { padding-block: var(--flow-space-2xs); padding-inline: var(--flow-space-md); font-size: var(--flow-text-label); min-height: 0; }
+      .btn-cta.size-lg { padding-block: var(--flow-space-sm); padding-inline: var(--flow-space-xl); font-size: var(--flow-text-body-lg); }
+    </style>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="logo" href="/">FLOW³</a>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Docs</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link nav-link--primary nav-link--active" href="/docs/ButtonCTA.html">ButtonCTA</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Componentes</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link nav-link--primary" href="/components/accionables/">01 · Accionables</a></li>
+          <li class="nav-item"><a class="nav-link nav-link--primary" href="/components/input-captura/">02 · Input / Captura</a></li>
+          <li class="nav-item"><a class="nav-link nav-link--primary" href="/components/navegacionales/">03 · Navegacionales</a></li>
+          <li class="nav-item"><a class="nav-link nav-link--primary" href="/components/informativos/">04 · Informativos</a></li>
+          <li class="nav-item"><a class="nav-link nav-link--primary" href="/components/contenedores/">05 · Contenedores</a></li>
+          <li class="nav-item"><a class="nav-link nav-link--primary" href="/components/transaccionales/">06 · Transaccionales</a></li>
+          <li class="nav-item"><a class="nav-link nav-link--primary" href="/components/overlays-estados/">07 · Overlays / Estados</a></li>
+          <li class="nav-item"><a class="nav-link nav-link--primary" href="/components/animaciones-feedback/">08 · Animaciones / Feedback</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="content">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">FLOW³</a> · <a href="/components/accionables/">Accionables</a> · ButtonCTA
+      </nav>
+      <h1>ButtonCTA</h1>
+      <p class="description">
+        Botón CTA tipo pill con gradiente y overlay. Categoría 01 Accionables, tipo atómico, layer L3.
+        Figma node-id=1382-80448. Solo tokens FLOW³ L1/L2; la marca se inyecta vía <code>--flow-brand-action-*</code>.
+      </p>
+      <div class="badge-row">
+        <span class="flow-badge flow-badge--category">
+          <span class="flow-badge-dot" aria-hidden="true"></span>
+          Accionables
+        </span>
+        <span class="flow-badge flow-badge--type">Atómico</span>
+        <span class="flow-badge flow-badge--layer">L3</span>
+      </div>
+
+      <section class="doc-section" aria-labelledby="preview-heading">
+        <h2 id="preview-heading">Preview principal</h2>
+        <p>Controles de props: el componente se actualiza en tiempo real.</p>
+        <div class="preview-area">
+          <button type="button" class="btn-cta" id="live-btn" data-variant="primary" data-size="md">
+            <span class="gradient-layer" aria-hidden="true"></span>
+            <span class="overlay-layer" aria-hidden="true"></span>
+            <span class="content"><span id="live-label">Text button</span></span>
+          </button>
+        </div>
+        <div class="controls">
+          <label><span>Variant</span>
+            <select id="ctrl-variant" aria-label="Variante">
+              <option value="primary">primary</option>
+              <option value="secondary">secondary</option>
+            </select>
+          </label>
+          <label><span>Size</span>
+            <select id="ctrl-size" aria-label="Tamaño">
+              <option value="sm">sm</option>
+              <option value="md" selected>md</option>
+              <option value="lg">lg</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="ctrl-disabled" aria-label="Deshabilitado" /> Disabled</label>
+          <label><span>Texto</span> <input type="text" id="ctrl-label" value="Text button" aria-label="Texto del botón" /></label>
+        </div>
+      </section>
+
+      <section class="doc-section" aria-labelledby="variantes-heading">
+        <h2 id="variantes-heading">Variantes</h2>
+        <div class="variant-grid">
+          <div class="variant-item">
+            <span class="example-label">Primary</span>
+            <div class="preview-small">
+              <button type="button" class="btn-cta">
+                <span class="gradient-layer" aria-hidden="true"></span>
+                <span class="overlay-layer" aria-hidden="true"></span>
+                <span class="content">Text button</span>
+              </button>
+            </div>
+            <pre class="code-block"><code>&lt;ButtonCTA variant="primary"&gt;Text button&lt;/ButtonCTA&gt;</code></pre>
+          </div>
+          <div class="variant-item">
+            <span class="example-label">Secondary</span>
+            <div class="preview-small">
+              <button type="button" class="btn-cta variant-secondary">
+                <span class="content">Secondary</span>
+              </button>
+            </div>
+            <pre class="code-block"><code>&lt;ButtonCTA variant="secondary"&gt;Secondary&lt;/ButtonCTA&gt;</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" aria-labelledby="tamanos-heading">
+        <h2 id="tamanos-heading">Tamaños</h2>
+        <div class="examples-row">
+          <div class="example-item">
+            <span class="example-label">sm</span>
+            <button type="button" class="btn-cta size-sm">
+              <span class="gradient-layer" aria-hidden="true"></span>
+              <span class="overlay-layer" aria-hidden="true"></span>
+              <span class="content">Small</span>
+            </button>
+          </div>
+          <div class="example-item">
+            <span class="example-label">md</span>
+            <button type="button" class="btn-cta">
+              <span class="gradient-layer" aria-hidden="true"></span>
+              <span class="overlay-layer" aria-hidden="true"></span>
+              <span class="content">Medium</span>
+            </button>
+          </div>
+          <div class="example-item">
+            <span class="example-label">lg</span>
+            <button type="button" class="btn-cta size-lg">
+              <span class="gradient-layer" aria-hidden="true"></span>
+              <span class="overlay-layer" aria-hidden="true"></span>
+              <span class="content">Large</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" aria-labelledby="estados-heading">
+        <h2 id="estados-heading">Estados</h2>
+        <div class="examples-row">
+          <div class="example-item">
+            <span class="example-label">Default</span>
+            <button type="button" class="btn-cta">
+              <span class="gradient-layer" aria-hidden="true"></span>
+              <span class="overlay-layer" aria-hidden="true"></span>
+              <span class="content">Default</span>
+            </button>
+          </div>
+          <div class="example-item">
+            <span class="example-label">Disabled</span>
+            <button type="button" class="btn-cta" disabled>
+              <span class="gradient-layer" aria-hidden="true"></span>
+              <span class="overlay-layer" aria-hidden="true"></span>
+              <span class="content">Disabled</span>
+            </button>
+          </div>
+          <div class="example-item">
+            <span class="example-label">Con ícono</span>
+            <button type="button" class="btn-cta">
+              <span class="gradient-layer" aria-hidden="true"></span>
+              <span class="overlay-layer" aria-hidden="true"></span>
+              <span class="content">Ver más →</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" aria-labelledby="contexto-heading">
+        <h2 id="contexto-heading">En contexto</h2>
+        <p>Ejemplos con datos mock de Subastop.</p>
+        <div class="context-grid">
+          <div class="context-card">
+            <p class="title">Toyota Hilux 2021</p>
+            <p class="meta">Puja actual: $21,300</p>
+            <button type="button" class="btn-cta">
+              <span class="gradient-layer" aria-hidden="true"></span>
+              <span class="overlay-layer" aria-hidden="true"></span>
+              <span class="content">Pujar por Toyota Hilux 2021 · $21,300</span>
+            </button>
+          </div>
+          <div class="context-card">
+            <p class="title">Ford Ranger 2020</p>
+            <p class="meta">Puja actual: $18,500</p>
+            <button type="button" class="btn-cta">
+              <span class="gradient-layer" aria-hidden="true"></span>
+              <span class="overlay-layer" aria-hidden="true"></span>
+              <span class="content">Pujar por Ford Ranger 2020 · $18,500</span>
+            </button>
+          </div>
+          <div class="context-card">
+            <p class="title">VW Amarok 2022</p>
+            <p class="meta">Puja actual: $24,100</p>
+            <button type="button" class="btn-cta">
+              <span class="gradient-layer" aria-hidden="true"></span>
+              <span class="overlay-layer" aria-hidden="true"></span>
+              <span class="content">Ver detalle y pujar →</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="doc-section" aria-labelledby="tokens-heading">
+        <h2 id="tokens-heading">Tokens</h2>
+        <p>Tokens FLOW³ usados en ButtonCTA. Origen: <code>tokens/build/flow3-variables.css</code>.</p>
+
+        <h3 id="tokens-tabla-heading">Tabla de tokens (uso en ButtonCTA)</h3>
+        <table class="tokens-table">
+          <thead>
+            <tr><th>Token</th><th>Capa</th><th>Valor (definición)</th><th>Uso en ButtonCTA</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>--flow-space-xs</code></td><td>L1</td><td><code>5px</code></td><td>Padding block, gap</td></tr>
+            <tr><td><code>--flow-space-2xs</code></td><td>L1</td><td><code>3px</code></td><td>size sm padding block</td></tr>
+            <tr><td><code>--flow-space-sm</code></td><td>L1</td><td><code>8px</code></td><td>size lg padding block</td></tr>
+            <tr><td><code>--flow-space-md</code></td><td>L1</td><td><code>13px</code></td><td>size sm padding inline</td></tr>
+            <tr><td><code>--flow-space-xl</code></td><td>L1</td><td><code>34px</code></td><td>size lg padding inline</td></tr>
+            <tr><td><code>--flow-space-touch</code></td><td>L1</td><td><code>40px</code></td><td>min-height (touch target)</td></tr>
+            <tr><td><code>--flow-radius-full</code></td><td>L1</td><td><code>9999px</code></td><td>Pill</td></tr>
+            <tr><td><code>--flow-text-body-md</code></td><td>L2</td><td><code>var(--flow-text-sm)</code></td><td>Font size</td></tr>
+            <tr><td><code>--flow-text-body-lg</code></td><td>L2</td><td><code>var(--flow-text-base)</code></td><td>size lg font</td></tr>
+            <tr><td><code>--flow-text-label</code></td><td>L2</td><td><code>var(--flow-text-xs)</code></td><td>size sm font</td></tr>
+            <tr><td><code>--flow-brand-action-bg</code></td><td>L2</td><td><code>var(--flow-color-neutral-9)</code></td><td>Gradiente inicio</td></tr>
+            <tr><td><code>--flow-brand-action-bg-hover</code></td><td>L2</td><td><code>var(--flow-color-neutral-10)</code></td><td>Gradiente fin</td></tr>
+            <tr><td><code>--flow-brand-action-text</code></td><td>L2</td><td><code>var(--flow-color-neutral-1)</code></td><td>Texto y borde</td></tr>
+            <tr><td><code>--flow-shadow-xs</code></td><td>L1</td><td><code>0 1px 2px oklch(0 0 0 / 0.06)</code></td><td>variant secondary</td></tr>
+            <tr><td><code>--flow-shadow-md</code></td><td>L1</td><td><code>0 4px 8px oklch(0 0 0 / 0.13)</code></td><td>Sombra default</td></tr>
+            <tr><td><code>--flow-shadow-lg</code></td><td>L1</td><td><code>0 8px 16px oklch(0 0 0 / 0.17)</code></td><td>Sombra hover</td></tr>
+            <tr><td><code>--flow-shadow-sm</code></td><td>L1</td><td><code>0 2px 4px oklch(0 0 0 / 0.09)</code></td><td>Sombra active</td></tr>
+            <tr><td><code>--flow-duration-fast</code></td><td>L1</td><td><code>100ms</code></td><td>Transición</td></tr>
+            <tr><td><code>--flow-color-border-focus</code></td><td>L2</td><td><code>var(--flow-color-neutral-8)</code></td><td>Focus ring</td></tr>
+            <tr><td><code>--flow-color-surface-raised</code></td><td>L2</td><td><code>var(--flow-color-neutral-3)</code></td><td>variant secondary bg</td></tr>
+            <tr><td><code>--flow-color-border-interactive</code></td><td>L2</td><td><code>var(--flow-color-neutral-7)</code></td><td>variant secondary border</td></tr>
+            <tr><td><code>--flow-color-surface-subtle</code></td><td>L2</td><td><code>var(--flow-color-neutral-2)</code></td><td>variant secondary hover</td></tr>
+            <tr><td><code>--flow-color-border-subtle</code></td><td>L2</td><td><code>var(--flow-color-neutral-6)</code></td><td>variant secondary hover border</td></tr>
+            <tr><td><code>--flow-color-text-primary</code></td><td>L2</td><td><code>var(--flow-color-neutral-12)</code></td><td>variant secondary text</td></tr>
+            <tr><td>L1-button-cta-padding-inline</td><td>Override</td><td><code>15px</code></td><td>Padding inline (Figma)</td></tr>
+            <tr><td>L1-button-cta-gradient-angle</td><td>Override</td><td><code>122deg</code></td><td>Ángulo gradiente</td></tr>
+            <tr><td>L2-button-cta-overlay</td><td>Override</td><td><code>oklch(0.99 0 0 / 0.49)</code> → <code>oklch(0.1 0 0 / 0.12)</code></td><td>Overlay (@expires 2026-12-01)</td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="tokens-definiciones-heading">Definiciones (referencia — tokens/build/flow3-variables.css)</h3>
+        <p>Fragmento de <code>flow3-variables.css</code> con los tokens L1/L2 usados por ButtonCTA. El tema (L3) puede sobreescribir <code>--flow-brand-action-*</code> a nivel de app.</p>
+        <pre class="code-block tokens-reference" id="tokens-css-ref"><code>/* Spacing L1 */
+--flow-space-2xs: 3px;
+--flow-space-xs: 5px;
+--flow-space-sm: 8px;
+--flow-space-md: 13px;
+--flow-space-xl: 34px;
+--flow-space-touch: 40px;
+
+/* Radius L1 */
+--flow-radius-full: 9999px;
+
+/* Typography L2 (alias) */
+--flow-text-body-md: var(--flow-text-sm);
+--flow-text-body-lg: var(--flow-text-base);
+--flow-text-label: var(--flow-text-xs);
+
+/* Brand / Action L2 — el tema puede sobreescribir */
+--flow-brand-action-bg: var(--flow-color-neutral-9);
+--flow-brand-action-bg-hover: var(--flow-color-neutral-10);
+--flow-brand-action-text: var(--flow-color-neutral-1);
+
+/* Shadows L1 */
+--flow-shadow-xs: 0 1px 2px oklch(0 0 0 / 0.06);
+--flow-shadow-sm: 0 2px 4px oklch(0 0 0 / 0.09);
+--flow-shadow-md: 0 4px 8px oklch(0 0 0 / 0.13);
+--flow-shadow-lg: 0 8px 16px oklch(0 0 0 / 0.17);
+
+/* Motion L1 */
+--flow-duration-fast: 100ms;
+
+/* Colors L2 (superficie, borde, texto) */
+--flow-color-border-focus: var(--flow-color-neutral-8);
+--flow-color-surface-raised: var(--flow-color-neutral-3);
+--flow-color-surface-subtle: var(--flow-color-neutral-2);
+--flow-color-border-interactive: var(--flow-color-neutral-7);
+--flow-color-border-subtle: var(--flow-color-neutral-6);
+--flow-color-text-primary: var(--flow-color-neutral-12);
+
+/* Primitivos de color L1 (referencia) */
+--flow-color-neutral-1: oklch(0.99 0 0);
+--flow-color-neutral-3: oklch(0.93 0 0);
+--flow-color-neutral-6: oklch(0.78 0 0);
+--flow-color-neutral-7: oklch(0.70 0 0);
+--flow-color-neutral-8: oklch(0.60 0 0);
+--flow-color-neutral-9: oklch(0.45 0 0);
+--flow-color-neutral-10: oklch(0.35 0 0);
+--flow-color-neutral-12: oklch(0.10 0 0);</code></pre>
+      </section>
+
+      <section class="doc-section" aria-labelledby="guidelines-heading">
+        <h2 id="guidelines-heading">Guidelines</h2>
+        <h3>Cuándo usar ButtonCTA</h3>
+        <ul class="guidelines-list">
+          <li>CTA principal en hero, banners o cards de acción.</li>
+          <li>Un solo botón primary por bloque.</li>
+          <li>Etiqueta corta: «Pujar», «Ver más», «Pujar por Toyota Hilux 2021 · $21,300».</li>
+        </ul>
+        <h3>Cuándo NO usar</h3>
+        <ul class="guidelines-list">
+          <li class="no">No apilar varios botones primary seguidos.</li>
+          <li class="no">No usar primary para acciones secundarias o destructivas.</li>
+        </ul>
+      </section>
+
+      <section class="doc-section" aria-labelledby="antipatrones-heading">
+        <h2 id="antipatrones-heading">Lo que no hacer</h2>
+        <ul class="guidelines-list">
+          <li class="no">No usar más de un ButtonCTA primary por sección.</li>
+          <li class="no">No reducir por debajo del mínimo touch (40px).</li>
+          <li class="no">No quitar el focus visible.</li>
+          <li class="no">No aplicar tokens L3 (--subascars-*) dentro del componente.</li>
+        </ul>
+      </section>
+    </main>
+
+    <nav class="toc" aria-label="En esta página">
+      <div class="toc-title">En esta página</div>
+      <ul class="toc-list">
+        <li><a class="toc-link" href="#preview-heading">Preview principal</a></li>
+        <li><a class="toc-link" href="#variantes-heading">Variantes</a></li>
+        <li><a class="toc-link" href="#tamanos-heading">Tamaños</a></li>
+        <li><a class="toc-link" href="#estados-heading">Estados</a></li>
+        <li><a class="toc-link" href="#contexto-heading">En contexto</a></li>
+        <li><a class="toc-link" href="#tokens-heading">Tokens</a></li>
+        <li><a class="toc-link" href="#guidelines-heading">Guidelines</a></li>
+        <li><a class="toc-link" href="#antipatrones-heading">Lo que no hacer</a></li>
+      </ul>
+    </nav>
+
+    <script>
+      (function() {
+        var btn = document.getElementById('live-btn');
+        var label = document.getElementById('live-label');
+        var ctrlVariant = document.getElementById('ctrl-variant');
+        var ctrlSize = document.getElementById('ctrl-size');
+        var ctrlDisabled = document.getElementById('ctrl-disabled');
+        var ctrlLabel = document.getElementById('ctrl-label');
+
+        function updateLive() {
+          var v = ctrlVariant.value;
+          var s = ctrlSize.value;
+          btn.className = 'btn-cta variant-' + v + ' size-' + s;
+          label.textContent = ctrlLabel.value || 'Text button';
+          btn.disabled = ctrlDisabled.checked;
+        }
+
+        ctrlVariant.addEventListener('change', updateLive);
+        ctrlSize.addEventListener('change', updateLive);
+        ctrlDisabled.addEventListener('change', updateLive);
+        ctrlLabel.addEventListener('input', updateLive);
+      })();
+    </script>
+    <script>
+      (function() {
+        var headings = document.querySelectorAll('.doc-section h2[id]');
+        var tocLinks = document.querySelectorAll('.toc-link');
+
+        if (!headings.length || !tocLinks.length) return;
+
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              tocLinks.forEach(function(link) {
+                link.classList.remove('toc-link--active');
+              });
+              var active = document.querySelector('.toc-link[href="#' + entry.target.id + '"]');
+              if (active) {
+                active.classList.add('toc-link--active');
+              }
+            }
+          });
+        }, { rootMargin: '-20% 0px -70% 0px' });
+
+        headings.forEach(function(h) { observer.observe(h); });
+      })();
+    </script>
+  </body>
+</html>

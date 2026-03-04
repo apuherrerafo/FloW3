@@ -1,0 +1,220 @@
+---
+alwaysApply: true
+---
+
+FLOW³ · RULE: Tokens y Overrides — Arquitectura de 3 capas
+
+# Scope: archivos .css, .module.css, tokens/
+# Autoridad: Nivel 2 — específica de dominio de tokens
+# Versión: 1.0 · Subastop S.A.C. · 2026
+
+---
+
+## ARQUITECTURA DE TOKENS — 3 CAPAS OBLIGATORIAS
+
+FLOW³ opera con exactamente tres capas de tokens.
+Ningún componente puede saltarse la jerarquía.
+
+```
+tokens/
+├── src/
+│   ├── primitives.json   → L1: valores matemáticos puros
+│   ├── semantic.json     → L2: aliases funcionales
+│   └── themes/
+│       └── subascars.json → L3: tema de marca (NUNCA en componentes)
+└── build/
+    ├── flow3-variables.css     → output L1 + L2 (lo que usan los componentes)
+    └── themes/
+        └── subascars.css       → output L3 (se aplica a nivel de app)
+```
+
+---
+
+## CAPA L1 — PRIMITIVES (valores matemáticos)
+
+Son los únicos valores "reales" del sistema. Todo lo demás los referencia.
+Siguen estrictamente las progresiones de Ley 1.
+
+### Spacing — Fibonacci
+```css
+--flow-space-1:  1px
+--flow-space-2:  2px
+--flow-space-3:  3px
+--flow-space-5:  5px
+--flow-space-8:  8px
+--flow-space-13: 13px
+--flow-space-21: 21px
+--flow-space-34: 34px
+--flow-space-55: 55px
+--flow-space-89: 89px
+--flow-space-touch: 44px  /* @override-id: L1-touch-target — estándar HIG */
+```
+
+### Tipografía — Minor Third fluida
+```css
+--flow-text-xs:   clamp(0.694rem, ..., 0.8rem)
+--flow-text-sm:   clamp(0.833rem, ..., 0.9rem)
+--flow-text-base: clamp(1rem,     ..., 1rem)
+--flow-text-md:   clamp(1.2rem,   ..., 1.25rem)
+--flow-text-lg:   clamp(1.44rem,  ..., 1.563rem)
+--flow-text-xl:   clamp(1.728rem, ..., 1.953rem)
+--flow-text-2xl:  clamp(2.074rem, ..., 2.441rem)
+--flow-text-3xl:  clamp(2.488rem, ..., 3.052rem)
+```
+
+### Border Radius — Fibonacci recortado
+```css
+--flow-radius-1:    2px
+--flow-radius-2:    3px
+--flow-radius-3:    5px
+--flow-radius-4:    8px
+--flow-radius-5:    13px
+--flow-radius-6:    21px
+--flow-radius-full: 9999px  /* semántico — pill */
+```
+
+### Shadow — Geométrica ×2
+```css
+--flow-shadow-1: 0 1px  2px oklch(...)
+--flow-shadow-2: 0 2px  4px oklch(...)
+--flow-shadow-3: 0 4px  8px oklch(...)
+--flow-shadow-4: 0 8px  16px oklch(...)
+--flow-shadow-5: 0 16px 32px oklch(...)
+```
+
+### Motion
+```css
+--flow-duration-fast:   100ms
+--flow-duration-base:   200ms
+--flow-duration-slow:   350ms
+--flow-ease-standard:   cubic-bezier(0.4, 0, 0.2, 1)
+--flow-ease-enter:      cubic-bezier(0, 0, 0.2, 1)
+--flow-ease-exit:       cubic-bezier(0.4, 0, 1, 1)
+```
+
+### Z-index — Potencias de 10
+```css
+--flow-z-base:    0
+--flow-z-raised:  10
+--flow-z-overlay: 100
+--flow-z-modal:   200
+--flow-z-toast:   300
+--flow-z-tooltip: 400
+```
+
+---
+
+## CAPA L2 — SEMANTIC (aliases funcionales)
+
+No tienen valores propios. Solo referencian L1.
+Estos son los tokens que usan los componentes FLOW³.
+
+```css
+/* Superficie */
+--flow-surface-base:      var(--flow-color-neutral-1)
+--flow-surface-raised:    var(--flow-color-neutral-2)
+--flow-surface-overlay:   var(--flow-color-neutral-3)
+
+/* Texto */
+--flow-text-primary:      var(--flow-color-neutral-12)
+--flow-text-secondary:    var(--flow-color-neutral-10)
+--flow-text-disabled:     var(--flow-color-neutral-6)
+--flow-text-inverse:      var(--flow-color-neutral-1)
+
+/* Borde */
+--flow-border-subtle:     var(--flow-color-neutral-4)
+--flow-border-default:    var(--flow-color-neutral-6)
+--flow-border-strong:     var(--flow-color-neutral-8)
+
+/* Acción (brand-agnostic) */
+--flow-action-bg:         var(--flow-color-neutral-9)
+--flow-action-bg-hover:   var(--flow-color-neutral-10)
+--flow-action-text:       var(--flow-color-neutral-1)
+
+/* Estados semánticos */
+--flow-danger-bg:         var(--flow-color-danger-*)
+--flow-danger-text:       var(--flow-color-danger-*)
+--flow-success-bg:        var(--flow-color-success-*)
+--flow-warning-bg:        var(--flow-color-warning-*)
+```
+
+---
+
+## CAPA L3 — THEME (marca específica)
+
+Solo existe en `tokens/src/themes/[marca].json`.
+NUNCA se importa ni referencia dentro de componentes FLOW³.
+Se aplica a nivel de aplicación, no de componente.
+
+```css
+/* Ejemplo: subascars.css — se aplica en el root de la app */
+:root[data-theme="subascars"] {
+  --flow-action-bg:       var(--subascars-brand-primary);
+  --flow-action-bg-hover: var(--subascars-brand-primary-hover);
+  /* Solo sobreescribe tokens L2 — nunca L1 */
+}
+```
+
+Regla: un tema SOLO puede sobreescribir tokens L2 (semantic).
+Nunca puede redefinir L1 (primitives).
+
+---
+
+## OVERRIDE — PROTOCOLO OBLIGATORIO
+
+Todo valor que no pertenece a las progresiones de Ley 1
+DEBE llevar un comentario @override-id antes de ser válido.
+
+### Formato L1 (Ajuste Local)
+```css
+.component {
+  /* @override-id: L1-button-optical-padding
+     Razón: compensación óptica por presencia de ícono */
+  padding-left: 14px;
+}
+```
+
+### Formato L2 (Override Semántico)
+```css
+.component {
+  /* @override-id: L2-auction-urgency-red
+     Razón: contraste de urgencia en estado de subasta activa
+     Aprobado por: [nombre]
+     @expires: 2026-06-01 */
+  color: oklch(0.45 0.18 27);
+}
+```
+
+Un override sin @override-id = falla de build.
+Un override L2 sin @expires = falla de build.
+
+---
+
+## REGLAS DEL BUILDER CON TOKENS
+
+1. NUNCA inventar un token nuevo en un archivo de componente.
+   Si el token necesario no existe → reportar al Architect antes de escribir código.
+
+2. NUNCA usar tokens L3 (theme) en componentes FLOW³.
+   Los componentes son white label por definición.
+
+3. SIEMPRE verificar que el spacing interno ≤ spacing externo (Ley 2).
+   Si padding > gap del contenedor padre → violación de build.
+
+4. NUNCA mezclar unidades: si usás var(--flow-space-*) no mezcles con rem hardcodeados.
+
+5. El orden de preferencia para elegir un token:
+   L2 semantic → L1 primitive → Override registrado → escalar al Architect
+
+---
+
+## CHECKLIST DE VALIDACIÓN DE TOKENS (Validator)
+
+Antes de aprobar cualquier archivo .module.css:
+
+- [ ] 0 valores hex, rgb, hsl sin @override-id
+- [ ] 0 valores px hardcodeados sin @override-id
+- [ ] 0 referencias a tokens L3 (--[marca]-*)
+- [ ] Spacing interno ≤ spacing externo en toda composición (Ley 2)
+- [ ] Todos los @override-id L2 tienen @expires
+- [ ] Todos los tokens usados existen en flow3-variables.css

@@ -1,0 +1,15 @@
+{
+  "name": "flow3-design-system",
+  "version": "1.1.0",
+  "private": true,
+  "description": "FLOW³ Design System — tokens y documentación de componentes (white-label)",
+  "type": "module",
+  "scripts": {
+    "build:tokens": "node scripts/build-tokens.js",
+    "serve": "npx serve . -l 4174",
+    "preview": "npm run build:tokens && npx serve . -l 4174"
+  },
+  "devDependencies": {
+    "style-dictionary": "^4.4.0"
+  }
+}

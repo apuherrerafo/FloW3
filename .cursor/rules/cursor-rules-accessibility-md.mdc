@@ -1,0 +1,133 @@
+---
+alwaysApply: true
+---
+
+FLOW³ · RULE: Accesibilidad — WCAG 2.1 AA + Semántica HTML
+
+# Scope: archivos .tsx, .html, .module.css
+# Autoridad: Nivel 2 — específica de accesibilidad
+# Versión: 1.0 · Subastop S.A.C. · 2026
+
+---
+
+## ESTÁNDAR MÍNIMO OBLIGATORIO
+
+Todo componente FLOW³ debe cumplir WCAG 2.1 AA antes de considerarse completo.
+El Accessibility Expert bloquea el flujo si detecta incumplimiento.
+No existe merge sin certificación de accesibilidad.
+
+---
+
+## HTML SEMÁNTICO — REGLAS ABSOLUTAS
+
+NUNCA usar <div> donde existe etiqueta semántica equivalente:
+
+  ACCIONES       → <button> (no <div onClick>)
+  NAVEGACIÓN     → <nav>, <a href>
+  ESTRUCTURA     → <header>, <main>, <footer>, <section>, <article>, <aside>
+  LISTAS         → <ul>, <ol>, <li>
+  FORMULARIOS    → <form>, <label>, <input>, <fieldset>, <legend>
+  TABLAS         → <table>, <thead>, <tbody>, <th>, <td>
+  DIÁLOGOS       → <dialog> (no <div class="modal">)
+
+---
+
+## ROLES ARIA POR TIPO DE COMPONENTE
+
+### Accionables
+  <button>              → role implícito, no repetir
+  Link como botón       → role="button" + onKeyDown Enter/Space
+  Toggle                → aria-pressed="true|false"
+  Expandible            → aria-expanded="true|false" + aria-controls="[id]"
+
+### Input / Captura
+  Todo input            → <label> asociado (htmlFor) o aria-label
+  Campo requerido       → aria-required="true"
+  Campo con error       → aria-invalid="true" + aria-describedby="[error-id]"
+  Grupo de inputs       → <fieldset> + <legend>
+
+### Informativos
+  Imagen decorativa     → alt=""
+  Imagen con contenido  → alt="descripción concisa del contenido"
+  Ícono decorativo      → aria-hidden="true"
+  Ícono funcional       → aria-label="[acción que representa]"
+  Contador en vivo      → aria-live="polite" (o "assertive" si es urgente)
+
+### Navegacionales
+  Nav principal         → <nav aria-label="Principal">
+  Nav secundaria        → <nav aria-label="[nombre descriptivo]">
+  Breadcrumb            → <nav aria-label="Breadcrumb"> + aria-current="page"
+
+### Overlays / Modales
+  Modal                 → role="dialog" + aria-modal="true" + aria-labelledby
+  Alert                 → role="alert" (inyección dinámica)
+  Toast                 → role="status" + aria-live="polite"
+  Focus trap            → obligatorio en modales y drawers
+
+### Transaccionales
+  Paso actual en flujo  → aria-current="step"
+  Progreso              → role="progressbar" + aria-valuenow + aria-valuemax
+
+---
+
+## FOCO — REGLAS DE NAVEGACIÓN POR TECLADO
+
+  ✓ Todo elemento interactivo debe ser alcanzable con Tab
+  ✓ Estado de foco siempre visible (nunca outline: none sin reemplazo)
+  ✓ El reemplazo de outline debe tener contraste ≥ 3:1 con el fondo
+  ✓ Modales: foco se mueve al modal al abrirse, regresa al trigger al cerrarse
+  ✓ Menús dropdown: flechas ↑↓ navegan opciones, Escape cierra
+  ✗ NUNCA tabIndex > 0 (rompe el orden natural de foco)
+  ✗ NUNCA tabIndex="-1" en elementos interactivos visibles
+
+---
+
+## CONTRASTE — VALORES MÍNIMOS
+
+  Texto normal (< 18pt)     → ratio ≥ 4.5:1
+  Texto grande (≥ 18pt)     → ratio ≥ 3:1
+  Componentes UI / bordes   → ratio ≥ 3:1 contra fondo adyacente
+  Texto deshabilitado       → exento (pero debe ser perceptiblemente diferente)
+
+Los tokens OKLCH de FLOW³ garantizan Delta-L ≥ 0.4 entre niveles,
+lo que asegura contraste 4.5:1. Si usás tokens correctamente, el
+contraste está resuelto automáticamente.
+
+Si hay un @override-id de color → el Accessibility Expert debe
+re-validar el contraste manualmente antes de aprobar.
+
+---
+
+## MOTION — RESPETO A PREFERENCIAS
+
+Siempre incluir reducción de movimiento para animaciones:
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  .componente {
+    animation: none;
+    transition: none;
+  }
+}
+```
+
+Los componentes de categoría 08 (Animaciones / Feedback) son
+los más críticos — deben tener siempre su versión reducida.
+
+---
+
+## CHECKLIST DE VALIDACIÓN (Accessibility Expert)
+
+Antes de aprobar cualquier componente:
+
+- [ ] Etiquetas HTML semánticas correctas (sin divs innecesarios)
+- [ ] Todo input tiene label asociado
+- [ ] Imágenes tienen alt descriptivo o alt="" si son decorativas
+- [ ] Íconos funcionales tienen aria-label
+- [ ] Estados de foco visibles en todos los elementos interactivos
+- [ ] Contraste de texto ≥ 4.5:1 verificado
+- [ ] Contraste de componentes UI ≥ 3:1 verificado
+- [ ] Navegación por teclado funciona correctamente
+- [ ] Modales tienen focus trap implementado
+- [ ] Animaciones respetan prefers-reduced-motion
+- [ ] aria-live en elementos que cambian dinámicamente

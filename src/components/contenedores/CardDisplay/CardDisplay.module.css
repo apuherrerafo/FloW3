@@ -1,0 +1,131 @@
+/* CardDisplay.module.css */
+/* FLOW³ · Categoría: 05 Contenedores · Tipo: contenedor · Layer: L2 */
+/* Figma node-id=2217-104071 */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  max-width: 375px;
+  background: var(--flow-color-surface-raised);
+  border-radius: var(--flow-radius-lg);
+  box-shadow: var(--flow-shadow-lg);
+  overflow: hidden;
+  transition: box-shadow var(--flow-duration-fast);
+}
+
+.root:focus-within {
+  box-shadow: var(--flow-shadow-xl);
+}
+
+.imageWrap {
+  position: relative;
+  aspect-ratio: 375 / 235;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--flow-radius-xs) var(--flow-radius-xs) 0 0;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.topLeft {
+  position: absolute;
+  left: var(--flow-space-sm);
+  top: var(--flow-space-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--flow-space-xs);
+  z-index: var(--flow-z-raised);
+}
+
+.actions {
+  position: absolute;
+  right: var(--flow-space-sm);
+  bottom: var(--flow-space-md);
+  display: flex;
+  gap: var(--flow-space-xs);
+  align-items: flex-end;
+  justify-content: flex-end;
+  z-index: var(--flow-z-raised);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--flow-space-xs);
+  padding: var(--flow-space-lg);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--flow-space-2xs);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--flow-text-headline);
+  font-weight: 600;
+  line-height: 1.39;
+  letter-spacing: -0.02em;
+  color: var(--flow-color-text-primary);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: var(--flow-text-body-lg);
+  font-weight: 400;
+  line-height: 1.23;
+  color: var(--flow-color-text-secondary);
+}
+
+.mileage {
+  margin: 0;
+  font-size: var(--flow-text-body-lg);
+  font-weight: 500;
+  line-height: 1.23;
+  color: var(--flow-color-text-secondary);
+}
+
+.priceBlock {
+  display: flex;
+  align-items: center;
+  gap: var(--flow-space-xs);
+  margin-top: var(--flow-space-2xs);
+}
+
+.priceIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--flow-space-2xl);
+  height: var(--flow-space-2xl);
+}
+
+.priceContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--flow-space-2xs);
+}
+
+.priceValue {
+  margin: 0;
+  font-size: var(--flow-text-headline);
+  font-weight: 600;
+  line-height: 1.39;
+  letter-spacing: -0.02em;
+  color: var(--flow-color-text-primary);
+}
+
+.priceLabel {
+  margin: 0;
+  font-size: var(--flow-text-body-md);
+  font-weight: 400;
+  line-height: 1.23;
+  color: var(--flow-color-text-secondary);
+}

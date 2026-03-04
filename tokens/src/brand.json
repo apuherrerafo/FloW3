@@ -1,0 +1,13 @@
+{
+  "brand": {
+    "action": {
+      "bg": { "$value": "{color.neutral.9}", "$description": "Sobreescribir con color primario de marca" },
+      "bg-hover": { "$value": "{color.neutral.10}", "$description": "Sobreescribir con hover del primario de marca" },
+      "text": { "$value": "{color.neutral.1}", "$description": "Texto sobre color primario de marca" },
+      "border": { "$value": "{color.neutral.9}", "$description": "Borde del color primario de marca" }
+    },
+    "danger-solid": { "$value": "{color.neutral.9}", "$description": "Sobreescribir con rojo de marca en OKLCH" },
+    "success-solid": { "$value": "{color.neutral.9}", "$description": "Sobreescribir con verde de marca en OKLCH" },
+    "warning-solid": { "$value": "{color.neutral.9}", "$description": "Sobreescribir con amarillo de marca en OKLCH" }
+  }
+}

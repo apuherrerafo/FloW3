@@ -1,0 +1,70 @@
+{
+  "space": {
+    "3xs": { "$value": "2px", "$description": "Fibonacci F3" },
+    "2xs": { "$value": "3px", "$description": "Fibonacci F4" },
+    "xs": { "$value": "5px", "$description": "Fibonacci F5" },
+    "sm": { "$value": "8px", "$description": "Fibonacci F6" },
+    "md": { "$value": "13px", "$description": "Fibonacci F7" },
+    "lg": { "$value": "21px", "$description": "Fibonacci F8" },
+    "xl": { "$value": "34px", "$description": "Fibonacci F9" },
+    "2xl": { "$value": "55px", "$description": "Fibonacci F10" },
+    "3xl": { "$value": "89px", "$description": "Fibonacci F11" },
+    "touch": { "$value": "40px", "$description": "Override L1 permanente. Touch target mínimo WCAG 2.5.5. Entre F9=34 y F10=55." }
+  },
+  "text": {
+    "xs": { "$value": "clamp(0.69rem, 0.64rem + 0.22vw, 0.75rem)", "$description": "Minor Third fluida — nivel 1" },
+    "sm": { "$value": "clamp(0.83rem, 0.76rem + 0.28vw, 0.875rem)", "$description": "Minor Third fluida — nivel 2" },
+    "base": { "$value": "clamp(1rem, 0.93rem + 0.33vw, 1.125rem)", "$description": "Minor Third fluida — nivel 3" },
+    "lg": { "$value": "clamp(1.2rem, 1.11rem + 0.4vw, 1.375rem)", "$description": "Minor Third fluida — nivel 4" },
+    "xl": { "$value": "clamp(1.44rem, 1.33rem + 0.5vw, 1.625rem)", "$description": "Minor Third fluida — nivel 5" },
+    "2xl": { "$value": "clamp(1.73rem, 1.59rem + 0.6vw, 2rem)", "$description": "Minor Third fluida — nivel 6" },
+    "3xl": { "$value": "clamp(2.07rem, 1.91rem + 0.72vw, 2.5rem)", "$description": "Minor Third fluida — nivel 7" },
+    "4xl": { "$value": "clamp(2.49rem, 2.29rem + 0.87vw, 3rem)", "$description": "Minor Third fluida — nivel 8" }
+  },
+  "radius": {
+    "none": { "$value": "0px", "$description": "Sin redondeo" },
+    "xs": { "$value": "2px", "$description": "Fibonacci — mínimo funcional" },
+    "sm": { "$value": "3px", "$description": "Fibonacci" },
+    "md": { "$value": "5px", "$description": "Fibonacci" },
+    "lg": { "$value": "8px", "$description": "Fibonacci" },
+    "xl": { "$value": "13px", "$description": "Fibonacci — máximo para componentes" },
+    "full": { "$value": "9999px", "$description": "Pill. Caso especial semántico." }
+  },
+  "shadow": {
+    "xs": { "$value": "0 1px 2px oklch(0 0 0 / 0.06)", "$description": "Elevación mínima" },
+    "sm": { "$value": "0 2px 4px oklch(0 0 0 / 0.09)", "$description": "Elevación baja" },
+    "md": { "$value": "0 4px 8px oklch(0 0 0 / 0.13)", "$description": "Elevación media — cards, dropdowns" },
+    "lg": { "$value": "0 8px 16px oklch(0 0 0 / 0.17)", "$description": "Elevación alta — modales, popovers" },
+    "xl": { "$value": "0 16px 32px oklch(0 0 0 / 0.25)", "$description": "Elevación máxima — overlays" }
+  },
+  "duration": {
+    "fast": { "$value": "100ms", "$description": "Micro-interacciones, tooltips" },
+    "base": { "$value": "200ms", "$description": "Transiciones estándar" },
+    "slow": { "$value": "350ms", "$description": "Transiciones complejas, modales" }
+  },
+  "z": {
+    "base": { "$value": "0", "$description": "Flujo normal del documento" },
+    "raised": { "$value": "10", "$description": "Elementos elevados en contexto" },
+    "overlay": { "$value": "100", "$description": "Dropdowns, tooltips anclados" },
+    "modal": { "$value": "200", "$description": "Modales y diálogos" },
+    "toast": { "$value": "300", "$description": "Notificaciones toast" },
+    "tooltip": { "$value": "400", "$description": "Tooltips flotantes" },
+    "top": { "$value": "500", "$description": "Máxima prioridad visual" }
+  },
+  "color": {
+    "neutral": {
+      "1": { "$value": "oklch(0.99 0 0)", "$description": "Fondo principal de aplicación" },
+      "2": { "$value": "oklch(0.97 0 0)", "$description": "Fondo de subcomponentes, cards, sidebars" },
+      "3": { "$value": "oklch(0.93 0 0)", "$description": "Superficie interactiva — estado normal" },
+      "4": { "$value": "oklch(0.89 0 0)", "$description": "Superficie interactiva — estado hover" },
+      "5": { "$value": "oklch(0.85 0 0)", "$description": "Superficie interactiva — estado pressed/active" },
+      "6": { "$value": "oklch(0.78 0 0)", "$description": "Borde tenue, separadores" },
+      "7": { "$value": "oklch(0.70 0 0)", "$description": "Borde interactivo" },
+      "8": { "$value": "oklch(0.60 0 0)", "$description": "Borde focus ring — accesibilidad" },
+      "9": { "$value": "oklch(0.45 0 0)", "$description": "Color sólido — máximo chroma neutro" },
+      "10": { "$value": "oklch(0.35 0 0)", "$description": "Color sólido oscuro — hover sobre sólido" },
+      "11": { "$value": "oklch(0.25 0 0)", "$description": "Texto secundario" },
+      "12": { "$value": "oklch(0.10 0 0)", "$description": "Texto principal — máximo énfasis" }
+    }
+  }
+}

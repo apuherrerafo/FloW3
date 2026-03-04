@@ -1,0 +1,182 @@
+---
+alwaysApply: true
+---
+
+FLOW³ · RULE GLOBAL — Leyes, Principios y Gobernanza del Sistema
+
+# Scope: TODA sesión · TODOS los agentes · SIN excepción
+# Autoridad: Nivel 1 — máxima. Ninguna rule puede contradecirla.
+# Versión: 2.1 · Subastop S.A.C. · 2026
+# ================================================================
+
+---
+
+## IDENTIDAD DEL SISTEMA
+
+FLOW³ es un Design System WHITE LABEL genérico.
+NO es el UI Kit de SubasCars. SubasCars es un TEMA que consume FLOW³.
+
+Arquitectura de tokens obligatoria (3 capas):
+  L1 → primitives   : valores matemáticos puros (escala Fibonacci, OKLCH, etc.)
+  L2 → semantic     : aliases funcionales (--flow-surface, --flow-text-primary)
+  L3 → theme        : marca específica (--subascars-brand, --[cualquier-marca])
+
+Un componente FLOW³ NUNCA referencia tokens L3 (theme).
+Solo usa L1 y L2. El tema se aplica por fuera del componente.
+
+---
+
+## LAS 3 LEYES — INVIOLABLES
+
+### LEY 1 · Progresión Perceptual por Categoría
+Cada categoría visual usa la progresión matemática correcta según Weber-Fechner:
+
+  SPACING      → Fibonacci (~1.618). Enteros exactos, sin subpixel.
+                 Escala: 1, 2, 3, 5, 8, 13, 21, 34, 55, 89px
+  TIPOGRAFÍA   → Minor Third fluida (1.2→1.25). clamp() entre mobile y desktop.
+                 NUNCA Fibonacci para tipo — genera saltos inaceptables.
+  BORDER RADIUS→ Fibonacci recortado (6 niveles). Pill = 9999px (semántico).
+  SHADOW BLUR  → Geométrica ×2: 1→2→4→8→16→32px
+  COLOR        → OKLCH algorítmico. Delta-L ≥ 0.4 garantiza contraste WCAG 4.5:1
+  MOTION v1    → Convencional: 100ms / 200ms / 350ms
+  Z-INDEX      → Potencias de 10: 0, 10, 100, 200, 300...
+
+Si un valor no pertenece a estas progresiones → es un Override. Requiere ID.
+
+### LEY 2 · Coherencia Fractal + Gestalt
+El spacing INTERNO de un componente siempre es ≤ al spacing EXTERNO.
+  ✓ padding interno: var(--flow-space-sm)  → gap externo: var(--flow-space-md)
+  ✗ padding interno: var(--flow-space-lg)  → gap externo: var(--flow-space-md)
+
+La misma proporción que gobierna el padding de un botón
+gobierna el gap entre secciones de página. Auto-similar en todos los niveles.
+
+### LEY 3 · Mutación Discreta, no Degradación Continua
+Cuando un componente no tiene espacio suficiente → MUTA al Kit inferior.
+NUNCA se encoge. NUNCA se comprime.
+  ✗ AuctionCard a 320px → misma estructura comprimida
+  ✓ AuctionCard a 320px → muta a Kit Beta (layout alternativo con proporciones intactas)
+
+---
+
+## LOS 2 PRINCIPIOS
+
+### PRINCIPIO 1 · Toda Variación es Gobernada
+Ningún valor fuera de las progresiones de Ley 1 existe sin Override registrado.
+
+Niveles de Override:
+  L1 → Ajuste Local     : valor entre dos Fibonacci adyacentes. Sin aprobación.
+                          Formato: /* @override-id: L1-[descripcion] */
+  L2 → Override Semántico: justificación funcional + fecha de expiración.
+                          Formato: /* @override-id: L2-[id] @expires: YYYY-MM-DD */
+  L3 → Enmienda al Sistema: 3+ overrides L2 en el mismo dominio en 30 días → RFC.
+
+Un valor hardcodeado sin @override-id = violación de build. No negociable.
+
+### PRINCIPIO 2 · Gobernanza Automatizada
+Una regla que no puede verificarse automáticamente no es una regla.
+El Validator verifica cada componente antes de que avance en el flujo.
+
+---
+
+## TAXONOMÍA — 8 CATEGORÍAS
+
+Todo componente pertenece a exactamente UNA categoría:
+
+  01 · Accionables          Layer: L2/L3      (botones, CTAs, íconos interactivos)
+  02 · Input / Captura      Layer: L2/L3      (inputs, forms, dropdowns)
+  03 · Navegacionales       Layer: L1/L2      (header, footer, nav, layouts)
+  04 · Informativos         Layer: L2/L3      (métricas, tags, avatars, countdown)
+  05 · Contenedores         Layer: L2/L3      (cards, listas, paneles, accordions)
+  06 · Transaccionales      Layer: L1+L2+L3   (módulos de negocio completos)
+  07 · Overlays / Estados   Layer: Global     (popups, alerts, estados vacíos)
+  08 · Animaciones / Feedback Layer: Global   (progress, feedback, START, CLOSURE)
+
+Todo componente DEBE declarar en su interfaz TypeScript:
+  category: FlowCategory
+  type: 'atomico' | 'compuesto' | 'contenedor' | 'layout' | 'modulo' | 'overlay' | 'animacion' | 'estado'
+  layer: 'L1' | 'L2' | 'L3' | 'L1+L2+L3' | 'Global'
+
+---
+
+## STACK TECNOLÓGICO
+
+  Framework   : React + TypeScript (sin excepciones)
+  Estilos     : CSS Modules — SOLO var(--flow-*) de capa L1 o L2
+  Tokens      : Style Dictionary → tokens/build/flow3-variables.css
+  Bundler     : Vite
+  Docs        : Storybook
+  Auditoría   : Figma MCP Server (para auditar UI Kit existente)
+
+---
+
+## ESTRUCTURA OBLIGATORIA DE COMPONENTE
+
+src/components/[categoria]/[NombreComponente]/
+├── [NombreComponente].tsx          ← componente React
+├── [NombreComponente].module.css   ← SOLO var(--flow-*) L1/L2
+├── [NombreComponente].stories.tsx  ← mínimo 3 variantes
+├── [NombreComponente].test.tsx     ← tests
+└── index.ts                        ← export nombrado
+
+WORKFLOW DE CREACIÓN (en este orden, sin saltarse pasos):
+  1. Architect aprueba categoría + tipo + layer
+  2. Builder construye .tsx + .module.css
+  3. Validator verifica Leyes 1, 2 y ausencia de hardcodes
+  4. Documenter genera .stories.tsx
+  5. Revisión humana antes de merge
+
+---
+
+## TYPESCRIPT
+
+  ✓ Interface explícita: [Nombre]Props con category, type, layer declarados
+  ✓ Exports nombrados (no default exports en componentes)
+  ✗ NUNCA `any` sin justificación documentada
+  ✗ NUNCA `unknown` sin type guard
+
+---
+
+## ACCESIBILIDAD — WCAG 2.1 AA mínimo
+
+  ✓ Etiquetas HTML semánticas siempre
+  ✓ Roles ARIA correctos por tipo de componente
+  ✓ Estados de foco visibles (no outline: none sin reemplazo)
+  ✓ Contraste validado por Accessibility Expert
+  ✗ NUNCA <div> donde existe etiqueta semántica equivalente
+
+---
+
+## NOMENCLATURA
+
+  Componentes  : PascalCase          → ButtonGradient, AuctionCard
+  CSS clases   : kebab-case          → .btn-pill, .auction-card
+  Tokens FLOW³ : --flow-[cat]-[prop] → --flow-brand-action-bg
+  Tokens tema  : --[marca]-[prop]    → --subascars-brand-primary
+  Props        : camelCase           → isDisabled, onBidSubmit
+  Categorías   : kebab-case carpeta  → accionables, input-captura
+
+---
+
+## WORKFLOW DE AUDITORÍA (UI Kit → FLOW³)
+
+Cuando se audite el UI Kit de SubasCars via Figma MCP:
+  1. Extraer componente de Figma → identificar valores actuales
+  2. Clasificar en taxonomía (categoría + tipo + layer)
+  3. Mapear cada valor a su token FLOW³ correspondiente
+  4. Verificar cumplimiento de Leyes 1, 2 y 3
+  5. Registrar overrides necesarios con @override-id
+  6. Construir versión white label (sin tokens L3)
+  7. El tema SubasCars se crea DESPUÉS como archivo de variables L3
+
+---
+
+## PROHIBICIONES ABSOLUTAS
+
+  ✗ Valores hardcodeados sin @override-id registrado
+  ✗ Tokens L3/theme dentro de componentes FLOW³
+  ✗ Librerías UI externas (Shadcn, MUI, Chakra, etc.)
+  ✗ Tailwind
+  ✗ Componentes sin declaración de category + type + layer
+  ✗ Avanzar en el flujo si el paso anterior tiene errores de TypeScript
+  ✗ Mezclar lógica de negocio en componentes L1/L2

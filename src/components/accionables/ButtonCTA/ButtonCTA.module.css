@@ -1,0 +1,172 @@
+/* ButtonCTA.module.css */
+/* FLOW³ · Categoría: 01 Accionables · Tipo: atómico */
+/* Mapeo aprobado Fase 3 — Figma node-id=1382-80448 */
+
+.root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--flow-space-xs);
+  padding-block: var(--flow-space-xs);
+  /* @override-id: L1-button-cta-padding-inline — Figma Spacer/15 (15px); entre F7 y F8 */
+  padding-inline: 15px;
+  border-radius: var(--flow-radius-full);
+  border: 1px solid var(--flow-brand-action-text);
+  cursor: pointer;
+  font-size: var(--flow-text-body-md);
+  font-weight: 500;
+  font-family: inherit;
+  line-height: 1.23;
+  letter-spacing: 0.02em;
+  color: var(--flow-brand-action-text);
+  background: transparent;
+  box-shadow: var(--flow-shadow-md);
+  transition:
+    transform var(--flow-duration-fast) ease,
+    box-shadow var(--flow-duration-fast) ease,
+    opacity var(--flow-duration-fast) ease;
+  min-height: var(--flow-space-touch);
+  overflow: hidden;
+}
+
+/* @override-id: L1-button-cta-gradient-angle — Figma Gradients/Degraded-Surfaces 122.29deg */
+.gradientLayer {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--flow-radius-full);
+  background-image: linear-gradient(
+    122deg,
+    var(--flow-brand-action-bg),
+    var(--flow-brand-action-bg-hover)
+  );
+  pointer-events: none;
+}
+
+/* @override-id: L2-button-cta-overlay — Figma overlay glow; @expires: 2026-12-01 */
+.overlayLayer {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--flow-radius-full);
+  background: linear-gradient(
+    to bottom,
+    oklch(0.99 0 0 / 0.49),
+    oklch(0.1 0 0 / 0.12)
+  );
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--flow-space-xs);
+  z-index: 1;
+}
+
+.root:hover:not(:disabled) {
+  box-shadow: var(--flow-shadow-lg);
+  transform: translateY(-1px);
+}
+
+.root:active:not(:disabled) {
+  box-shadow: var(--flow-shadow-sm);
+  transform: translateY(0);
+}
+
+.root:focus-visible {
+  outline: 2px solid var(--flow-color-border-focus);
+  outline-offset: 2px;
+}
+
+.root:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    transition: none;
+  }
+  .root:hover:not(:disabled),
+  .root:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+.variantPrimary {
+  /* estilos en .root */
+}
+
+.variantSecondary {
+  color: var(--flow-color-text-primary);
+  background-color: var(--flow-color-surface-raised);
+  border: 1px solid var(--flow-color-border-interactive);
+  box-shadow: var(--flow-shadow-xs);
+}
+
+.variantSecondary .gradientLayer,
+.variantSecondary .overlayLayer {
+  display: none;
+}
+
+.variantSecondary:hover:not(:disabled) {
+  background-color: var(--flow-color-surface-subtle);
+  border-color: var(--flow-color-border-subtle);
+}
+
+.sizeSm {
+  padding-block: var(--flow-space-2xs);
+  padding-inline: var(--flow-space-md);
+  font-size: var(--flow-text-label);
+  min-height: 0;
+}
+
+.sizeMd {
+  /* default */
+}
+
+.sizeLg {
+  padding-block: var(--flow-space-sm);
+  padding-inline: var(--flow-space-xl);
+  font-size: var(--flow-text-body-lg);
+}
+
+.spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--flow-radius-full);
+  animation: spin var(--flow-duration-slow) linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+    border-right-color: currentColor;
+    opacity: 0.8;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--flow-space-xs);
+}
+
+.trailingIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25em;
+  height: 1.25em;
+}

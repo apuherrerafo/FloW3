@@ -1,0 +1,71 @@
+# FLOW³ · RULE: Páginas de documentación Polaris
+# Scope: components/**/*.html (páginas de componentes)
+# Autoridad: Nivel 2 — documentación
+# Versión: 1.0 · Subastop S.A.C. · 2026
+
+---
+
+## ESTRUCTURA OBLIGATORIA (igual para todos los componentes)
+
+Toda página de documentación de un componente FLOW³ debe seguir **exactamente** este orden de secciones. No se omite ninguna; si una no aplica, se incluye con contenido "N/A" o breve justificación.
+
+```
+1.  Header (breadcrumb + título + descripción + badges)
+2.  Specsheet (siempre — valores exactos de Figma)
+3.  Preview principal (controles interactivos o preview estático)
+4.  Variantes (toggle Preview/Code)
+5.  Tamaños (toggle Preview/Code; si no aplica, una línea o "Único tamaño")
+6.  Estados (toggle Preview/Code con todos los estados)
+7.  En contexto (uso en cards/listas con datos mock)
+8.  Tokens (tabla Token | Valor | Descripción)
+9.  Por qué estos valores (matemáticas FLOW³ — Ley 1/2/Overrides)
+10. Props (tabla TypeScript: Prop | Tipo | Default | Requerido | Descripción)
+11. Guidelines (cuándo usar / cuándo no)
+12. Accesibilidad (teclado + ARIA + notas)
+13. Lo que no hacer (antipatrones)
+14. Componentes relacionados (grid de cards)
+```
+
+---
+
+## SPECSHEET (obligatorio en toda doc)
+
+El Specsheet documenta **exactamente** lo que existe en Figma — sin interpretar. Va siempre como **segunda sección** (tras el header).
+
+Formato del bloque:
+
+```html
+<!-- SECCIÓN: Specsheet -->
+<section class="doc-section" aria-labelledby="specsheet-heading">
+  <h2 id="specsheet-heading">Specsheet</h2>
+  <p class="description">Fuente: Figma node-id=<code>[id]</code>. Fecha: [YYYY-MM-DD].</p>
+  <div class="specsheet-block">
+    <h3>VARIANTES EN FIGMA</h3>
+    <ul class="specsheet-list">...</ul>
+    <h3>ESTADOS</h3>
+    <ul class="specsheet-list">...</ul>
+    <h3>VALORES VISUALES EXACTOS</h3>
+    <table class="tokens-table">...</table>
+    <h3>PROPS IMPLÍCITAS</h3>
+    <ul class="specsheet-list">...</ul>
+    <h3>NOTAS ESPECIALES</h3>
+    <p>...</p>
+  </div>
+</section>
+```
+
+- **VARIANTES EN FIGMA:** lista tal como en Figma (Primary, Secondary, etc.).
+- **ESTADOS:** default, hover, focus, disabled, loading, etc.
+- **VALORES VISUALES EXACTOS:** tabla con Color fondo, Color texto, Border radius, Padding, Font size, Sombra, etc. (valores en px/hex si vienen de Figma).
+- **PROPS IMPLÍCITAS:** props deducibles de las variantes.
+- **NOTAS ESPECIALES:** overlays, blend modes, capas múltiples.
+
+CSS: usar `.specsheet-block`, `.specsheet-list` (list-style disc, padding-left con var(--flow-space-lg)), subtítulos con font-size var(--flow-text-base) y margin-top var(--flow-space-md).
+
+---
+
+## REGLA DE UNIFORMIDAD
+
+- Button Gradient y Card Display (y todo componente futuro) comparten la **misma** estructura.
+- Si se añade una sección nueva a la plantilla, se añade a **todas** las páginas de componentes.
+- Siempre Specsheet primero (tras header) para que diseño y doc estén trazables a Figma.

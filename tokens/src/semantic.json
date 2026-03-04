@@ -1,0 +1,69 @@
+{
+  "space": {
+    "component": {
+      "xs": { "$value": "{space.xs}", "$description": "Spacing interno mínimo de componente" },
+      "sm": { "$value": "{space.sm}", "$description": "Spacing interno estándar de componente" },
+      "md": { "$value": "{space.md}", "$description": "Spacing interno medio de componente" }
+    },
+    "layout": {
+      "sm": { "$value": "{space.lg}", "$description": "Gap entre componentes — secciones pequeñas" },
+      "md": { "$value": "{space.xl}", "$description": "Gap entre componentes — secciones medias" },
+      "lg": { "$value": "{space.2xl}", "$description": "Gap entre secciones de página" }
+    }
+  },
+  "text": {
+    "display": { "$value": "{text.4xl}", "$description": "Display — títulos de impacto máximo" },
+    "headline": { "$value": "{text.3xl}", "$description": "Headline — títulos de sección principal" },
+    "title-lg": { "$value": "{text.2xl}", "$description": "Title large — subtítulos prominentes" },
+    "title-md": { "$value": "{text.xl}", "$description": "Title medium — títulos de componente" },
+    "title-sm": { "$value": "{text.lg}", "$description": "Title small — labels de sección" },
+    "body-lg": { "$value": "{text.base}", "$description": "Body large — texto de lectura principal" },
+    "body-md": { "$value": "{text.sm}", "$description": "Body medium — texto de interfaz estándar" },
+    "label": { "$value": "{text.xs}", "$description": "Label — etiquetas, badges, metadata" }
+  },
+  "color": {
+    "surface": {
+      "app": { "$value": "{color.neutral.1}", "$description": "Fondo principal de la aplicación" },
+      "subtle": { "$value": "{color.neutral.2}", "$description": "Fondo de cards, sidebars, subcomponentes" },
+      "raised": { "$value": "{color.neutral.3}", "$description": "Superficies elevadas sobre el fondo" }
+    },
+    "border": {
+      "subtle": { "$value": "{color.neutral.6}", "$description": "Bordes tenues, separadores" },
+      "interactive": { "$value": "{color.neutral.7}", "$description": "Bordes de inputs y elementos interactivos" },
+      "focus": { "$value": "{color.neutral.8}", "$description": "Focus ring — accesibilidad obligatoria" }
+    },
+    "text": {
+      "primary": { "$value": "{color.neutral.12}", "$description": "Texto principal — máximo énfasis" },
+      "secondary": { "$value": "{color.neutral.11}", "$description": "Texto secundario, labels, metadata" },
+      "disabled": { "$value": "{color.neutral.7}", "$description": "Texto deshabilitado" }
+    },
+    "action": {
+      "bg": { "$value": "{color.neutral.9}", "$description": "Fondo de botón primario" },
+      "bg-hover": { "$value": "{color.neutral.10}", "$description": "Fondo de botón primario en hover" },
+      "text": { "$value": "{color.neutral.1}", "$description": "Text sobre botón primario" },
+      "border": { "$value": "{color.neutral.9}", "$description": "Borde de elemento de acción" }
+    },
+    "danger": {
+      "bg": { "$value": "{color.neutral.3}", "$description": "Fondo de estado danger sutil" },
+      "text": { "$value": "{color.neutral.12}", "$description": "Texto de mensaje danger" },
+      "border": { "$value": "{color.neutral.8}", "$description": "Borde de estado danger" },
+      "solid": { "$value": "{color.neutral.9}", "$description": "Color sólido danger — botón destructivo" }
+    },
+    "success": {
+      "bg": { "$value": "{color.neutral.3}", "$description": "Fondo de estado success sutil" },
+      "text": { "$value": "{color.neutral.12}", "$description": "Texto de mensaje success" },
+      "border": { "$value": "{color.neutral.7}", "$description": "Borde de estado success" },
+      "solid": { "$value": "{color.neutral.9}", "$description": "Color sólido success" }
+    },
+    "warning": {
+      "bg": { "$value": "{color.neutral.3}", "$description": "Fondo de estado warning sutil" },
+      "text": { "$value": "{color.neutral.12}", "$description": "Texto de mensaje warning" },
+      "border": { "$value": "{color.neutral.7}", "$description": "Borde de estado warning" },
+      "solid": { "$value": "{color.neutral.9}", "$description": "Color sólido warning" }
+    },
+    "muted": {
+      "bg": { "$value": "{color.neutral.3}", "$description": "Fondo de elementos deshabilitados o secundarios" },
+      "text": { "$value": "{color.neutral.7}", "$description": "Texto muted" }
+    }
+  }
+}

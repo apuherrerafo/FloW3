@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FLOW³ · ButtonCTA</title>
+    <link rel="stylesheet" href="/tokens/build/flow3-variables.css" />
+    <link rel="stylesheet" href="/styles/base.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-logo" href="/">FLOW³</a>
+      <nav class="site-nav">
+        <a class="site-nav-link" href="/foundations/">Fundamentos</a>
+        <a class="site-nav-link site-nav-link--active" href="/components/">Componentes</a>
+        <a class="site-nav-link" href="/tokens/">Tokens</a>
+      </nav>
+      <div class="site-header-actions">
+        <span class="site-version">v2.1</span>
+      </div>
+    </header>
+
+    <div class="site-layout site-layout--with-toc">
+      <aside class="sidebar">
+        <div class="sidebar-section-title">Componentes</div>
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a class="nav-link nav-link--active" href="/components/accionables/">
+              <span class="nav-link-num">01</span>
+              Accionables
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/components/input-captura/">
+              <span class="nav-link-num">02</span>
+              Input / Captura
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/components/navegacionales/">
+              <span class="nav-link-num">03</span>
+              Navegacionales
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/components/informativos/">
+              <span class="nav-link-num">04</span>
+              Informativos
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/components/">Componentes</a> ·
+          <a href="/components/accionables/">Accionables</a> ·
+          ButtonCTA
+        </nav>
+
+        <h1>ButtonCTA</h1>
+        <p class="page-intro">
+          Botón CTA tipo pill con gradiente y overlay. Categoría 01 Accionables,
+          tipo atómico, layer L3. El tema de marca se inyecta vía
+          <code>--flow-brand-action-*</code>.
+        </p>
+
+        <div class="badge-row">
+          <span class="flow-badge flow-badge--category">
+            <span class="flow-badge-dot" aria-hidden="true"></span>
+            Accionables
+          </span>
+          <span class="flow-badge flow-badge--type">Atómico</span>
+          <span class="flow-badge flow-badge--layer">L3</span>
+        </div>
+
+        <section class="doc-section" aria-labelledby="preview-heading">
+          <h2 id="preview-heading">Preview</h2>
+          <p>Selecciona una variante para ver el componente en contexto.</p>
+
+          <div class="variant-tabs" role="tablist" aria-label="Variantes del ButtonCTA">
+            <button class="variant-tab variant-tab--active" role="tab" aria-selected="true" data-variant="default">
+              Default
+            </button>
+            <button class="variant-tab" role="tab" aria-selected="false" data-variant="secondary">
+              Secondary
+            </button>
+            <button class="variant-tab" role="tab" aria-selected="false" data-variant="large">
+              Large
+            </button>
+            <button class="variant-tab" role="tab" aria-selected="false" data-variant="disabled">
+              Disabled
+            </button>
+            <button class="variant-tab" role="tab" aria-selected="false" data-variant="full-width">
+              Full-width
+            </button>
+            <button class="variant-tab" role="tab" aria-selected="false" data-variant="icon">
+              Con ícono
+            </button>
+          </div>
+
+          <p class="variant-desc" id="variant-desc">
+            Usado como CTA principal. Un solo ButtonCTA primary por bloque para no diluir la jerarquía.
+          </p>
+
+          <div class="preview-area" id="preview-area">
+            <button type="button" class="btn-cta" id="live-btn">
+              <span class="gradient-layer" aria-hidden="true"></span>
+              <span class="overlay-layer" aria-hidden="true"></span>
+              <span class="content">Text button</span>
+            </button>
+          </div>
+
+          <div class="code-block">
+            <div class="code-block-header">
+              <span class="code-block-label">HTML</span>
+              <button class="code-copy-btn" id="copy-btn" type="button">Copiar</button>
+            </div>
+            <pre class="code-block-pre"><code id="code-output"></code></pre>
+          </div>
+        </section>
+
+        <section class="doc-section" aria-labelledby="tokens-heading">
+          <h2 id="tokens-heading">Tokens usados</h2>
+          <table class="tokens-table">
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>Capa</th>
+                <th>Uso</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>--flow-space-xs</code></td>
+                <td>L1</td>
+                <td>Padding vertical y gap interno</td>
+              </tr>
+              <tr>
+                <td><code>--flow-space-md</code></td>
+                <td>L1</td>
+                <td>Padding inline size sm</td>
+              </tr>
+              <tr>
+                <td><code>--flow-space-xl</code></td>
+                <td>L1</td>
+                <td>Padding inline size lg</td>
+              </tr>
+              <tr>
+                <td><code>--flow-radius-full</code></td>
+                <td>L1</td>
+                <td>Forma pill</td>
+              </tr>
+              <tr>
+                <td><code>--flow-text-body-md</code></td>
+                <td>L2</td>
+                <td>Tamaño de fuente base</td>
+              </tr>
+              <tr>
+                <td><code>--flow-brand-action-bg</code></td>
+                <td>L2</td>
+                <td>Inicio del gradiente</td>
+              </tr>
+              <tr>
+                <td><code>--flow-brand-action-bg-hover</code></td>
+                <td>L2</td>
+                <td>Fin del gradiente</td>
+              </tr>
+              <tr>
+                <td><code>--flow-brand-action-text</code></td>
+                <td>L2</td>
+                <td>Texto y borde</td>
+              </tr>
+              <tr>
+                <td><code>--flow-shadow-xs/md/lg</code></td>
+                <td>L1</td>
+                <td>Sombra según estado</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="doc-section" aria-labelledby="guidelines-heading">
+          <h2 id="guidelines-heading">Guidelines</h2>
+          <h3>Cuándo usar ButtonCTA</h3>
+          <p>
+            Usar como CTA principal en hero, banners o cards de acción. Un solo ButtonCTA
+            primary por bloque para no diluir la jerarquía.
+          </p>
+          <h3>Cuándo no usar</h3>
+          <p>
+            No usar para acciones destructivas ni para navegación entre páginas
+            (emplear enlaces semánticos).
+          </p>
+        </section>
+      </main>
+
+      <nav class="toc" aria-label="En esta página">
+        <div class="toc-title">En esta página</div>
+        <ul class="toc-list">
+          <li><a class="toc-link" href="#preview-heading">Preview</a></li>
+          <li><a class="toc-link" href="#tokens-heading">Tokens</a></li>
+          <li><a class="toc-link" href="#guidelines-heading">Guidelines</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <script>
+      (function () {
+        var variants = {
+          default: {
+            desc: 'Usado como CTA principal. Un solo ButtonCTA primary por bloque para no diluir la jerarquía.',
+            render: function (area) {
+              area.innerHTML =
+                '<button type="button" class="btn-cta"><span class="gradient-layer" aria-hidden="true"></span><span class="overlay-layer" aria-hidden="true"></span><span class="content">Text button</span></button>';
+            },
+            code:
+              '<button type="button" class="btn-cta">\\n  <span class="gradient-layer" aria-hidden="true"></span>\\n  <span class="overlay-layer" aria-hidden="true"></span>\\n  <span class="content">Text button</span>\\n</button>',
+          },
+          secondary: {
+            desc: 'Variante de apoyo para acciones secundarias. Nunca compite visualmente con el primary.',
+            render: function (area) {
+              area.innerHTML =
+                '<button type="button" class="btn-cta variant-secondary"><span class="content">Text button</span></button>';
+            },
+            code:
+              '<button type="button" class="btn-cta variant-secondary">\\n  <span class="content">Text button</span>\\n</button>',
+          },
+          large: {
+            desc: 'Tamaño grande para heroes y banners donde se necesita mayor peso visual.',
+            render: function (area) {
+              area.innerHTML =
+                '<button type="button" class="btn-cta size-lg"><span class="gradient-layer" aria-hidden="true"></span><span class="overlay-layer" aria-hidden="true"></span><span class="content">Text button</span></button>';
+            },
+            code:
+              '<button type="button" class="btn-cta size-lg">\\n  <span class="gradient-layer" aria-hidden="true"></span>\\n  <span class="overlay-layer" aria-hidden="true"></span>\\n  <span class="content">Text button</span>\\n</button>',
+          },
+          disabled: {
+            desc: 'Estado deshabilitado. El botón no responde a interacciones y reduce su opacidad.',
+            render: function (area) {
+              area.innerHTML =
+                '<button type="button" class="btn-cta" disabled><span class="gradient-layer" aria-hidden="true"></span><span class="overlay-layer" aria-hidden="true"></span><span class="content">Text button</span></button>';
+            },
+            code:
+              '<button type="button" class="btn-cta" disabled>\\n  <span class="gradient-layer" aria-hidden="true"></span>\\n  <span class="overlay-layer" aria-hidden="true"></span>\\n  <span class="content">Text button</span>\\n</button>',
+          },
+          'full-width': {
+            desc: 'Ocupa el 100% del contenedor. Útil en formularios o layouts de columna única.',
+            render: function (area) {
+              area.innerHTML =
+                '<button type="button" class="btn-cta btn-cta--full"><span class="gradient-layer" aria-hidden="true"></span><span class="overlay-layer" aria-hidden="true"></span><span class="content">Text button</span></button>';
+            },
+            code:
+              '<button type="button" class="btn-cta btn-cta--full">\\n  <span class="gradient-layer" aria-hidden="true"></span>\\n  <span class="overlay-layer" aria-hidden="true"></span>\\n  <span class="content">Text button</span>\\n</button>',
+          },
+          icon: {
+            desc: 'Con ícono a la izquierda del texto. Refuerza la acción con señal visual adicional.',
+            render: function (area) {
+              area.innerHTML =
+                '<button type="button" class="btn-cta btn-cta--icon"><span class="gradient-layer" aria-hidden="true"></span><span class="overlay-layer" aria-hidden="true"></span><span class="content"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Text button</span></button>';
+            },
+            code:
+              '<button type="button" class="btn-cta btn-cta--icon">\\n  <span class="gradient-layer" aria-hidden="true"></span>\\n  <span class="overlay-layer" aria-hidden="true"></span>\\n  <span class="content">\\n    <svg ...></svg>\\n    Text button\\n  </span>\\n</button>',
+          },
+        };
+
+        var tabs = document.querySelectorAll('.variant-tab');
+        var desc = document.getElementById('variant-desc');
+        var area = document.getElementById('preview-area');
+        var code = document.getElementById('code-output');
+        var copyBtn = document.getElementById('copy-btn');
+
+        function activate(key) {
+          var v = variants[key];
+          if (!v) return;
+          tabs.forEach(function (t) {
+            var active = t.dataset.variant === key;
+            t.classList.toggle('variant-tab--active', active);
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          desc.textContent = v.desc;
+          v.render(area);
+          code.textContent = v.code;
+        }
+
+        tabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            activate(tab.dataset.variant);
+          });
+        });
+
+        copyBtn.addEventListener('click', function () {
+          var active = document.querySelector('.variant-tab--active');
+          if (!active) return;
+          var v = variants[active.dataset.variant];
+          if (!v) return;
+          navigator.clipboard.writeText(v.code).then(function () {
+            copyBtn.textContent = '¡Copiado!';
+            setTimeout(function () {
+              copyBtn.textContent = 'Copiar';
+            }, 2000);
+          });
+        });
+
+        activate('default');
+      })();
+    </script>
+    <script>
+      (function () {
+        var headings = document.querySelectorAll('.doc-section h2[id]');
+        var tocLinks = document.querySelectorAll('.toc-link');
+
+        if (!headings.length || !tocLinks.length) return;
+
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                tocLinks.forEach(function (link) {
+                  link.classList.remove('toc-link--active');
+                });
+                var active = document.querySelector('.toc-link[href="#' + entry.target.id + '"]');
+                if (active) {
+                  active.classList.add('toc-link--active');
+                }
+              }
+            });
+          },
+          { rootMargin: '-20% 0px -70% 0px' }
+        );
+
+        headings.forEach(function (h) {
+          observer.observe(h);
+        });
+      })();
+    </script>
+  </body>
+</html>
+

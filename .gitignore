@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output (tokens are built from src; keep build in repo if you want)
+# tokens/build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*

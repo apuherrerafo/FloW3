@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FLOW³ · Button Gradient (Accionables)</title>
+    <link rel="stylesheet" href="/tokens/build/flow3-variables.css" />
+    <link rel="stylesheet" href="/tokens/build/flow3-docs.css" />
+    <style>
+      /* Solo estilos del demo del componente Button Gradient */
+      .btn-pill { display: inline-flex; align-items: center; justify-content: center; gap: var(--flow-space-xs); padding-block: var(--flow-space-sm); padding-inline: var(--flow-space-xl); border-radius: var(--flow-radius-full); border: none; cursor: pointer; font-size: var(--flow-text-sm); font-weight: 600; font-family: inherit; color: var(--flow-brand-action-text); background-image: linear-gradient(90deg, var(--flow-brand-action-bg), var(--flow-brand-action-bg-hover)); box-shadow: var(--flow-shadow-md); transition: transform var(--flow-duration-fast) ease, box-shadow var(--flow-duration-fast) ease, background-image var(--flow-duration-base) ease, opacity var(--flow-duration-fast) ease; }
+      .btn-pill:hover:not(:disabled) { box-shadow: var(--flow-shadow-lg); transform: translateY(-1px); }
+      .btn-pill:active:not(:disabled) { box-shadow: var(--flow-shadow-sm); transform: translateY(0); }
+      .btn-pill:disabled { cursor: not-allowed; opacity: 0.6; }
+      .btn-pill .icon { width: 1em; height: 1em; opacity: 0.9; }
+      .btn-pill .spinner { width: 1em; height: 1em; border: 2px solid currentColor; border-top-color: transparent; border-radius: var(--flow-radius-full); animation: spin var(--flow-duration-slow) linear infinite; display: inline-block; vertical-align: middle; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .btn-pill .spinner { animation: none; opacity: 0.5; } }
+    </style>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="logo" href="/components/">FLOW³</a>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Fundamentos</div>
+        <ul class="nav-list"><li class="nav-item"><a class="nav-link nav-link--primary" href="/tokens/preview/">Tokens</a></li></ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">Componentes</div>
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link nav-link--primary" href="/components/accionables/">01 · Accionables</a></li>
+          <li class="nav-item"><a class="nav-link nav-link--primary" href="/components/input-captura/">02 · Input / Captura</a></li>
+          <li class="nav-item"><a class="nav-link nav-link--primary" href="/components/navegacionales/">03 · Navegacionales</a></li>
+          <li class="nav-item"><a class="nav-link nav-link--primary" href="/components/informativos/">04 · Informativos</a></li>
+          <li class="nav-item"><a class="nav-link nav-link--primary" href="/components/contenedores/">05 · Contenedores</a></li>
+          <li class="nav-item"><a class="nav-link nav-link--primary" href="/components/transaccionales/">06 · Transaccionales</a></li>
+          <li class="nav-item"><a class="nav-link nav-link--primary" href="/components/overlays-estados/">07 · Overlays / Estados</a></li>
+          <li class="nav-item"><a class="nav-link nav-link--primary" href="/components/animaciones-feedback/">08 · Animaciones / Feedback</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="content">
+      <nav class="breadcrumbs">
+        <a href="/components/">FLOW³</a> · <a href="/components/accionables/">Accionables</a> · Button Gradient
+      </nav>
+      <h1>Button Gradient</h1>
+      <p class="description">Botón de texto con gradiente (pill). Pensado para CTAs de alta prominencia. Consume solo tokens FLOW³; cada marca puede inyectar su color vía <code>--flow-brand-action-*</code>.</p>
+      <div class="badge-row">
+        <span class="badge">Categoría: Accionables</span>
+        <span class="badge">Tipo: Atómico</span>
+        <span class="badge">Layer: L3</span>
+        <span class="badge">Kit: Delta (pill)</span>
+      </div>
+
+      <!-- SECCIÓN: Specsheet -->
+      <section class="doc-section" aria-labelledby="specsheet-heading">
+        <h2 id="specsheet-heading">Specsheet</h2>
+        <p class="description">Fuente: Figma node-id=<code>1382-80448</code>. Documenta exactamente lo que existe en Figma.</p>
+        <div class="specsheet-block">
+          <h3>VARIANTES EN FIGMA</h3>
+          <ul class="specsheet-list">
+            <li>Primary (gradiente)</li>
+            <li>Secondary (outline/sólido)</li>
+          </ul>
+          <h3>ESTADOS</h3>
+          <ul class="specsheet-list">
+            <li>Default</li>
+            <li>Hover</li>
+            <li>Focus</li>
+            <li>Disabled</li>
+            <li>Loading</li>
+          </ul>
+          <h3>VALORES VISUALES EXACTOS</h3>
+          <table class="tokens-table">
+            <thead><tr><th>Propiedad</th><th>Valor</th></tr></thead>
+            <tbody>
+              <tr><td>Color fondo</td><td>Gradiente —flow-brand-action-bg → -bg-hover</td></tr>
+              <tr><td>Color texto</td><td>--flow-brand-action-text</td></tr>
+              <tr><td>Border radius</td><td>9999px (pill)</td></tr>
+              <tr><td>Padding</td><td>5px vertical, 15px horizontal (override L1)</td></tr>
+              <tr><td>Font size</td><td>body-md</td></tr>
+              <tr><td>Sombra</td><td>md default, lg hover, sm active</td></tr>
+            </tbody>
+          </table>
+          <h3>PROPS IMPLÍCITAS</h3>
+          <ul class="specsheet-list">
+            <li>variant, size, disabled, isLoading, trailingIcon, type, onClick</li>
+          </ul>
+          <h3>NOTAS ESPECIALES</h3>
+          <p>Capa de gradiente + overlay con mix-blend-mode. Ángulo 122deg (override).</p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: Preview principal -->
+      <section class="doc-section">
+        <h2>Preview interactivo</h2>
+        <p>Modifica las opciones para ver el comportamiento del componente en tiempo real.</p>
+        <div class="preview-area">
+          <button type="button" class="btn-pill" id="live-preview" data-disabled="false">
+            <span class="icon" id="live-icon" aria-hidden="true" style="display: none;">→</span>
+            <span id="live-label">Text button</span>
+          </button>
+        </div>
+        <div class="controls">
+          <label><input type="checkbox" id="ctrl-disabled" /> Disabled</label>
+          <label><input type="checkbox" id="ctrl-icon" /> Mostrar icono</label>
+          <label>Texto: <input type="text" id="ctrl-label" value="Text button" style="padding: var(--flow-space-2xs) var(--flow-space-sm); border-radius: var(--flow-radius-md); border: 1px solid var(--flow-color-border-interactive); font-size: var(--flow-text-sm); background: var(--flow-color-surface-app); color: var(--flow-color-text-primary); min-width: 140px;" /></label>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: Variantes -->
+      <section class="doc-section">
+        <h2>Variantes</h2>
+        <p>Variante principal (gradiente). Copia el snippet para integrar.</p>
+        <div class="toggle-block">
+          <div class="toggle-tabs" role="tablist">
+            <button class="toggle-tab toggle-tab--active" role="tab" aria-selected="true" aria-controls="preview-variantes" id="tab-preview-variantes">Preview</button>
+            <button class="toggle-tab" role="tab" aria-selected="false" aria-controls="code-variantes" id="tab-code-variantes">Code</button>
+          </div>
+          <div class="toggle-panel" id="preview-variantes" role="tabpanel" aria-labelledby="tab-preview-variantes">
+            <div class="examples-grid">
+              <div class="example-item">
+                <span>Primary</span>
+                <button type="button" class="btn-pill">Text button</button>
+              </div>
+            </div>
+          </div>
+          <div class="toggle-panel toggle-panel--hidden" id="code-variantes" role="tabpanel" aria-labelledby="tab-code-variantes" hidden>
+            <div class="code-wrapper">
+              <button type="button" class="copy-btn" aria-label="Copiar código">Copy</button>
+              <pre class="code-block"><code>&lt;button type="button" class="btn-pill"&gt;Text button&lt;/button&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: Tamaños -->
+      <section class="doc-section">
+        <h2>Tamaños</h2>
+        <p>Tamaño por defecto (md). El componente acepta variantes sm / md / lg vía clase.</p>
+        <div class="toggle-block">
+          <div class="toggle-tabs" role="tablist">
+            <button class="toggle-tab toggle-tab--active" role="tab" aria-selected="true" aria-controls="preview-tamanos" id="tab-preview-tamanos">Preview</button>
+            <button class="toggle-tab" role="tab" aria-selected="false" aria-controls="code-tamanos" id="tab-code-tamanos">Code</button>
+          </div>
+          <div class="toggle-panel" id="preview-tamanos" role="tabpanel" aria-labelledby="tab-preview-tamanos">
+            <div class="examples-grid">
+              <div class="example-item">
+                <span>sm</span>
+                <button type="button" class="btn-pill">Text button</button>
+              </div>
+              <div class="example-item">
+                <span>md (default)</span>
+                <button type="button" class="btn-pill">Text button</button>
+              </div>
+              <div class="example-item">
+                <span>lg</span>
+                <button type="button" class="btn-pill">Text button</button>
+              </div>
+            </div>
+          </div>
+          <div class="toggle-panel toggle-panel--hidden" id="code-tamanos" role="tabpanel" aria-labelledby="tab-code-tamanos" hidden>
+            <div class="code-wrapper">
+              <button type="button" class="copy-btn" aria-label="Copiar código">Copy</button>
+              <pre class="code-block"><code>&lt;button type="button" class="btn-pill"&gt;Text button&lt;/button&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: Estados -->
+      <section class="doc-section">
+        <h2>Estados</h2>
+        <p>Default, deshabilitado, carga y con ícono.</p>
+        <div class="toggle-block">
+          <div class="toggle-tabs" role="tablist">
+            <button class="toggle-tab toggle-tab--active" role="tab" aria-selected="true" aria-controls="preview-estados" id="tab-preview-estados">Preview</button>
+            <button class="toggle-tab" role="tab" aria-selected="false" aria-controls="code-estados" id="tab-code-estados">Code</button>
+          </div>
+          <div class="toggle-panel" id="preview-estados" role="tabpanel" aria-labelledby="tab-preview-estados">
+            <div class="examples-grid">
+              <div class="example-item">
+                <span class="example-label">Default</span>
+                <button type="button" class="btn-pill">Text button</button>
+              </div>
+              <div class="example-item">
+                <span class="example-label">Disabled</span>
+                <button type="button" class="btn-pill" disabled>Text button</button>
+              </div>
+              <div class="example-item">
+                <span class="example-label">Loading</span>
+                <button type="button" class="btn-pill" aria-busy="true" disabled>
+                  <span class="content">
+                    <span class="spinner" aria-hidden="true"></span>
+                    Procesando
+                  </span>
+                </button>
+              </div>
+              <div class="example-item">
+                <span class="example-label">Con ícono</span>
+                <button type="button" class="btn-pill"><span class="icon" aria-hidden="true">→</span> Ver más</button>
+              </div>
+            </div>
+          </div>
+          <div class="toggle-panel toggle-panel--hidden" id="code-estados" role="tabpanel" aria-labelledby="tab-code-estados" hidden>
+            <div class="code-wrapper">
+              <button type="button" class="copy-btn" aria-label="Copiar código">Copy</button>
+              <pre class="code-block"><code>&lt;button type="button" class="btn-pill"&gt;Text button&lt;/button&gt;
+&lt;button type="button" class="btn-pill" disabled&gt;Text button&lt;/button&gt;
+&lt;button type="button" class="btn-pill" aria-busy="true" disabled&gt;
+  &lt;span class="spinner" aria-hidden="true"&gt;&lt;/span&gt; Procesando
+&lt;/button&gt;
+&lt;button type="button" class="btn-pill"&gt;&lt;span class="icon" aria-hidden="true"&gt;→&lt;/span&gt; Ver más&lt;/button&gt;</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: En contexto -->
+      <section class="doc-section">
+        <h2>En contexto</h2>
+        <p>Uso del botón en cards tipo Subastop.</p>
+        <div class="examples-grid">
+          <div class="example-item" style="max-width: 280px;">
+            <span class="example-label">Card CTA</span>
+            <div style="padding: var(--flow-space-md); background: var(--flow-color-surface-raised); border: 1px solid var(--flow-color-border-subtle); border-radius: var(--flow-radius-lg);">
+              <p style="font-size: var(--flow-text-sm); color: var(--flow-color-text-secondary); margin-bottom: var(--flow-space-sm);">Oferta destacada</p>
+              <button type="button" class="btn-pill">Pujar ahora</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: Tokens -->
+      <section class="doc-section">
+        <h2>Tokens usados</h2>
+        <table class="tokens-table">
+          <thead>
+            <tr><th>Token</th><th>Valor</th><th>Descripción</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>--flow-space-sm</code></td><td>8px</td><td>Padding vertical</td></tr>
+            <tr><td><code>--flow-space-xl</code></td><td>34px</td><td>Padding horizontal</td></tr>
+            <tr><td><code>--flow-space-xs</code></td><td>5px</td><td>Gap icono–texto</td></tr>
+            <tr><td><code>--flow-radius-full</code></td><td>9999px</td><td>Forma pill</td></tr>
+            <tr><td><code>--flow-brand-action-bg</code></td><td>var(--flow-color-neutral-9)</td><td>Inicio del gradiente</td></tr>
+            <tr><td><code>--flow-brand-action-bg-hover</code></td><td>var(--flow-color-neutral-10)</td><td>Fin del gradiente</td></tr>
+            <tr><td><code>--flow-brand-action-text</code></td><td>var(--flow-color-neutral-1)</td><td>Color del texto</td></tr>
+            <tr><td><code>--flow-shadow-md</code></td><td>0 4px 8px …</td><td>Sombra por defecto</td></tr>
+            <tr><td><code>--flow-shadow-lg</code></td><td>0 8px 16px …</td><td>Sombra en hover</td></tr>
+            <tr><td><code>--flow-duration-fast</code></td><td>100ms</td><td>Transición hover</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SECCIÓN: Por qué estos valores -->
+      <section class="doc-section" aria-labelledby="matematicas-heading">
+        <h2 id="matematicas-heading">Por qué estos valores</h2>
+        <p class="description">
+          Cada valor de ButtonCTA deriva de las 3 Leyes matemáticas de FLOW³.
+          Nada es arbitrario — todo tiene una razón perceptual documentada.
+        </p>
+
+        <div class="math-grid">
+
+          <div class="math-card">
+            <div class="math-card-header">
+              <span class="math-badge math-badge--l1">Ley 1</span>
+              <span class="math-label">Spacing · Fibonacci</span>
+            </div>
+            <p class="math-desc">
+              La percepción humana del espacio es logarítmica (Weber-Fechner).
+              Por eso <code>5px → 8px → 13px</code> se siente como saltos
+              iguales aunque los valores absolutos difieran.
+            </p>
+            <div class="math-scale">
+              <span class="math-scale-item">1</span>
+              <span class="math-scale-item">2</span>
+              <span class="math-scale-item">3</span>
+              <span class="math-scale-item math-scale-item--used" title="--flow-space-xs · padding-block">5</span>
+              <span class="math-scale-item">8</span>
+              <span class="math-scale-item math-scale-item--used" title="--flow-space-md · padding-inline sm">13</span>
+              <span class="math-scale-item">21</span>
+              <span class="math-scale-item math-scale-item--used" title="--flow-space-xl · padding-inline lg">34</span>
+              <span class="math-scale-item">55</span>
+            </div>
+            <p class="math-note">
+              Los valores resaltados son los que usa ButtonCTA.
+            </p>
+          </div>
+
+          <div class="math-card">
+            <div class="math-card-header">
+              <span class="math-badge math-badge--l1">Ley 1</span>
+              <span class="math-label">Border Radius · Semántico</span>
+            </div>
+            <p class="math-desc">
+              <code>--flow-radius-full = 9999px</code> es el token semántico
+              para "pill". No es un número mágico — garantiza que el radio
+              siempre supera el alto del botón, preservando la forma pill
+              en cualquier tamaño.
+            </p>
+            <div class="math-scale">
+              <span class="math-scale-item">2</span>
+              <span class="math-scale-item">3</span>
+              <span class="math-scale-item">5</span>
+              <span class="math-scale-item">8</span>
+              <span class="math-scale-item">13</span>
+              <span class="math-scale-item">21</span>
+              <span class="math-scale-item math-scale-item--used math-scale-item--semantic" title="--flow-radius-full · pill semántico">pill</span>
+            </div>
+          </div>
+
+          <div class="math-card">
+            <div class="math-card-header">
+              <span class="math-badge math-badge--l1">Ley 1</span>
+              <span class="math-label">Tipografía · Minor Third fluida</span>
+            </div>
+            <p class="math-desc">
+              Fibonacci puro en tipografía genera saltos inaceptables
+              (solo 4 niveles útiles). La Minor Third (×1.2 mobile → ×1.25
+              desktop) con <code>clamp()</code> da 8+ niveles suaves.
+              ButtonCTA usa el nivel body-md.
+            </p>
+            <div class="math-scale">
+              <span class="math-scale-item">xs</span>
+              <span class="math-scale-item">sm</span>
+              <span class="math-scale-item math-scale-item--used" title="--flow-text-body-md · tamaño md">md</span>
+              <span class="math-scale-item">lg</span>
+              <span class="math-scale-item">xl</span>
+              <span class="math-scale-item">2xl</span>
+              <span class="math-scale-item">3xl</span>
+            </div>
+          </div>
+
+          <div class="math-card">
+            <div class="math-card-header">
+              <span class="math-badge math-badge--l1">Ley 1</span>
+              <span class="math-label">Sombra · Geométrica ×2</span>
+            </div>
+            <p class="math-desc">
+              La percepción de profundidad es logarítmica en base 2.
+              Por eso <code>1→2→4→8→16→32px</code> de blur se siente uniforme.
+              ButtonCTA usa sm en active, md en default y lg en hover.
+            </p>
+            <div class="math-scale">
+              <span class="math-scale-item">1px</span>
+              <span class="math-scale-item math-scale-item--used" title="--flow-shadow-sm · active">2px</span>
+              <span class="math-scale-item math-scale-item--used" title="--flow-shadow-md · default">4px</span>
+              <span class="math-scale-item math-scale-item--used" title="--flow-shadow-lg · hover">8px</span>
+              <span class="math-scale-item">16px</span>
+              <span class="math-scale-item">32px</span>
+            </div>
+          </div>
+
+          <div class="math-card">
+            <div class="math-card-header">
+              <span class="math-badge math-badge--l1">Ley 1</span>
+              <span class="math-label">Color · OKLCH algorítmico</span>
+            </div>
+            <p class="math-desc">
+              OKLCH garantiza uniformidad perceptual real. Delta-L ≥ 0.4
+              entre niveles asegura contraste WCAG 4.5:1 automáticamente.
+              Cuando un tema sobreescribe <code>--flow-brand-action-bg</code>,
+              el contraste sigue garantizado porque el sistema está en OKLCH.
+            </p>
+            <div class="math-scale math-scale--color">
+              <span class="math-scale-color" style="background: var(--flow-color-neutral-1)" title="neutral-1"></span>
+              <span class="math-scale-color" style="background: var(--flow-color-neutral-3)" title="neutral-3"></span>
+              <span class="math-scale-color" style="background: var(--flow-color-neutral-6)" title="neutral-6"></span>
+              <span class="math-scale-color" style="background: var(--flow-color-neutral-8)" title="neutral-8"></span>
+              <span class="math-scale-color math-scale-color--used" style="background: var(--flow-color-neutral-9)" title="neutral-9 · --flow-brand-action-bg"></span>
+              <span class="math-scale-color math-scale-color--used" style="background: var(--flow-color-neutral-10)" title="neutral-10 · --flow-brand-action-bg-hover"></span>
+              <span class="math-scale-color" style="background: var(--flow-color-neutral-12)" title="neutral-12"></span>
+            </div>
+          </div>
+
+          <div class="math-card math-card--ley2">
+            <div class="math-card-header">
+              <span class="math-badge math-badge--l2">Ley 2</span>
+              <span class="math-label">Coherencia Fractal verificada</span>
+            </div>
+            <p class="math-desc">
+              El spacing interno de ButtonCTA siempre es menor que el spacing
+              externo del contenedor que lo aloja. Esta es la Ley de Proximidad
+              de Gestalt aplicada matemáticamente.
+            </p>
+            <div class="math-fractal">
+              <div class="math-fractal-outer">
+                <span class="math-fractal-label">gap externo · 13px</span>
+                <div class="math-fractal-inner">
+                  <span class="math-fractal-label">padding · 5px</span>
+                  <div class="math-fractal-btn">btn</div>
+                </div>
+              </div>
+              <span class="math-fractal-check">✓ interno (5px) ≤ externo (13px)</span>
+            </div>
+          </div>
+
+          <div class="math-card math-card--override">
+            <div class="math-card-header">
+              <span class="math-badge math-badge--override">Override</span>
+              <span class="math-label">Valores de Figma documentados</span>
+            </div>
+            <p class="math-desc">
+              Algunos valores de ButtonCTA vienen del diseño en Figma y no
+              pertenecen a ninguna progresión matemática. Están registrados
+              como Overrides con ID y fecha de expiración — no son arbitrarios,
+              son excepciones trazables.
+            </p>
+            <ul class="math-override-list">
+              <li>
+                <code>122deg</code> — ángulo del gradiente
+                <span class="override-id">@override-id: L1-button-cta-gradient-angle</span>
+              </li>
+              <li>
+                <code>15px</code> — padding inline md (entre 13 y 21)
+                <span class="override-id">@override-id: L1-button-cta-padding-inline</span>
+              </li>
+              <li>
+                <code>oklch overlay</code> — blend mode del gradiente
+                <span class="override-id">@override-id: L2-button-cta-overlay · @expires 2026-12-01</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECCIÓN: Props -->
+      <section class="doc-section">
+        <h2>Props</h2>
+        <p>Interface TypeScript del componente. Todas las props son opcionales salvo <code>children</code>.</p>
+        <table class="props-table">
+          <thead>
+            <tr><th>Prop</th><th>Tipo</th><th>Default</th><th>Requerido</th><th>Descripción</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>children</td><td><code>ReactNode</code></td><td>—</td><td><span class="prop-required">✓</span></td><td>Contenido del botón</td></tr>
+            <tr><td>variant</td><td><code>'primary' | 'secondary'</code></td><td>'primary'</td><td>—</td><td>Variante visual</td></tr>
+            <tr><td>size</td><td><code>'sm' | 'md' | 'lg'</code></td><td>'md'</td><td>—</td><td>Tamaño del botón</td></tr>
+            <tr><td>disabled</td><td><code>boolean</code></td><td>false</td><td>—</td><td>Deshabilita el botón</td></tr>
+            <tr><td>isLoading</td><td><code>boolean</code></td><td>false</td><td>—</td><td>Muestra estado de carga, aria-busy</td></tr>
+            <tr><td>trailingIcon</td><td><code>ReactNode</code></td><td>—</td><td>—</td><td>Ícono al final del label</td></tr>
+            <tr><td>type</td><td><code>'button' | 'submit' | 'reset'</code></td><td>'button'</td><td>—</td><td>Tipo HTML del botón</td></tr>
+            <tr><td>onClick</td><td><code>(e: MouseEvent) =&gt; void</code></td><td>—</td><td>—</td><td>Handler de click</td></tr>
+            <tr><td>className</td><td><code>string</code></td><td>—</td><td>—</td><td>Clase CSS adicional</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SECCIÓN: Guidelines -->
+      <section class="doc-section">
+        <h2>Guidelines</h2>
+        <ul class="guidelines-list">
+          <li>Usar como CTA principal en hero, banners o cards de acción.</li>
+          <li>Un solo botón gradient por bloque para no diluir la jerarquía.</li>
+          <li>Mantener etiqueta corta y clara (1–3 palabras).</li>
+          <li class="no">No apilar varios botones gradient seguidos.</li>
+          <li class="no">No usar para acciones secundarias o destructivas.</li>
+        </ul>
+      </section>
+
+      <!-- SECCIÓN: Accesibilidad -->
+      <section class="doc-section">
+        <h2>Accesibilidad</h2>
+        <h3 style="font-size: var(--flow-text-base); font-weight: 600; margin: var(--flow-space-md) 0 var(--flow-space-xs);">Interacciones de teclado</h3>
+        <table class="tokens-table">
+          <thead>
+            <tr><th>Tecla</th><th>Acción</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Tab</td><td>Mueve el foco al botón</td></tr>
+            <tr><td>Enter</td><td>Activa el botón</td></tr>
+            <tr><td>Space</td><td>Activa el botón</td></tr>
+            <tr><td>Escape</td><td>Sin efecto (el botón no lo captura)</td></tr>
+          </tbody>
+        </table>
+        <h3 style="font-size: var(--flow-text-base); font-weight: 600; margin: var(--flow-space-md) 0 var(--flow-space-xs);">Atributos ARIA</h3>
+        <ul class="accessibility-notes">
+          <li><code>aria-busy="true"</code> → cuando isLoading es true, indica al screen reader que el botón está procesando.</li>
+          <li><code>aria-disabled</code> → cuando disabled, comunica el estado al screen reader.</li>
+          <li><code>aria-label</code> → usar cuando el botón no tiene texto visible (solo ícono).</li>
+          <li><code>aria-hidden="true"</code> → en gradient-layer y overlay-layer para que el screen reader los ignore.</li>
+        </ul>
+        <h3 style="font-size: var(--flow-text-base); font-weight: 600; margin: var(--flow-space-md) 0 var(--flow-space-xs);">Notas de implementación</h3>
+        <ul class="accessibility-notes">
+          <li>El componente usa <code>&lt;button&gt;</code> nativo — no necesita role="button".</li>
+          <li>El foco visible usa <code>outline</code> con <code>var(--flow-color-border-focus)</code> — nunca <code>outline: none</code>.</li>
+          <li>En estado loading el botón recibe <code>disabled</code> para prevenir doble submit.</li>
+        </ul>
+      </section>
+
+      <!-- SECCIÓN: Lo que no hacer -->
+      <section class="doc-section">
+        <h2>Lo que no hacer</h2>
+        <p>Antipatrones a evitar con este componente.</p>
+        <ul class="guidelines-list">
+          <li class="no">No usar varios botones gradient en la misma fila o bloque.</li>
+          <li class="no">No usar para acciones destructivas (eliminar, borrar) sin confirmación.</li>
+          <li class="no">No quitar el outline de foco ni ocultar el estado de foco.</li>
+          <li class="no">No usar como enlace: usar <code>&lt;a href&gt;</code> para navegación.</li>
+        </ul>
+      </section>
+
+      <!-- SECCIÓN: Componentes relacionados -->
+      <section class="doc-section">
+        <h2>Componentes relacionados</h2>
+        <p>Otros componentes de la categoría Accionables.</p>
+        <div class="related-grid">
+          <span class="related-card coming-soon">
+            <span class="related-card-name">Button / Clickable / Bidding</span>
+            <span class="related-card-desc">Variante de puja con contador de tiempo y monto</span>
+            <span class="related-card-badge">Próximamente</span>
+          </span>
+          <span class="related-card coming-soon">
+            <span class="related-card-name">CTA / Execution</span>
+            <span class="related-card-desc">CTA compuesto con ícono de acción y sublabel</span>
+            <span class="related-card-badge">Próximamente</span>
+          </span>
+          <span class="related-card coming-soon">
+            <span class="related-card-name">Icon / Navigation</span>
+            <span class="related-card-desc">Ícono interactivo para navegación y acciones inline</span>
+            <span class="related-card-badge">Próximamente</span>
+          </span>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        var live = document.getElementById('live-preview');
+        var liveIcon = document.getElementById('live-icon');
+        var liveLabel = document.getElementById('live-label');
+        var ctrlDisabled = document.getElementById('ctrl-disabled');
+        var ctrlIcon = document.getElementById('ctrl-icon');
+        var ctrlLabel = document.getElementById('ctrl-label');
+
+        function updatePreview() {
+          live.disabled = ctrlDisabled.checked;
+          live.setAttribute('data-disabled', ctrlDisabled.checked);
+          liveLabel.textContent = ctrlLabel.value || 'Text button';
+          if (ctrlIcon.checked) {
+            liveIcon.style.display = 'inline';
+            liveIcon.textContent = '→';
+          } else {
+            liveIcon.style.display = 'none';
+          }
+        }
+        ctrlDisabled.addEventListener('change', updatePreview);
+        ctrlIcon.addEventListener('change', updatePreview);
+        ctrlLabel.addEventListener('input', updatePreview);
+
+        document.addEventListener('click', function (e) {
+          if (!e.target || !e.target.classList || !e.target.classList.contains('copy-btn')) return;
+          var btn = e.target;
+          var wrapper = btn.closest('.code-wrapper');
+          var pre = wrapper ? wrapper.querySelector('.code-block') : null;
+          var code = pre ? pre.querySelector('code') : null;
+          var text = code ? code.textContent : (pre ? pre.textContent : '');
+          navigator.clipboard.writeText(text).then(function () {
+            btn.textContent = 'Copied ✓';
+            btn.classList.add('copied');
+            setTimeout(function () {
+              btn.textContent = 'Copy';
+              btn.classList.remove('copied');
+            }, 2000);
+          });
+        });
+
+        document.querySelectorAll('.toggle-block').forEach(function (block) {
+          var tabs = block.querySelectorAll('.toggle-tab');
+          var panels = block.querySelectorAll('.toggle-panel');
+          tabs.forEach(function (tab, i) {
+            tab.addEventListener('click', function () {
+              tabs.forEach(function (t) {
+                t.classList.remove('toggle-tab--active');
+                t.setAttribute('aria-selected', 'false');
+              });
+              panels.forEach(function (p) {
+                p.classList.add('toggle-panel--hidden');
+                p.setAttribute('hidden', '');
+              });
+              tab.classList.add('toggle-tab--active');
+              tab.setAttribute('aria-selected', 'true');
+              panels[i].classList.remove('toggle-panel--hidden');
+              panels[i].removeAttribute('hidden');
+            });
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FLOW³ · Design System</title>
+    <link rel="stylesheet" href="/tokens/build/flow3-variables.css" />
+    <link rel="stylesheet" href="/styles/base.css" />
+  </head>
+  <body>
+    <div class="docs-layout">
+      <aside class="sidebar">
+        <div class="sidebar-logo">
+          <a href="/">FLOW³</a>
+          <span class="sidebar-version">v2.1</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="sidebar-section">
+            <span class="sidebar-section-label">General</span>
+            <a class="sidebar-link active" href="/">Getting started</a>
+          </div>
+
+          <div class="sidebar-section">
+            <span class="sidebar-section-label">Fundamentos</span>
+            <a class="sidebar-link" href="/foundations/">Las 3 Leyes</a>
+            <a class="sidebar-link" href="/foundations/">Los 2 Principios</a>
+            <a class="sidebar-link" href="/foundations/">Protocolo de Override</a>
+          </div>
+
+          <div class="sidebar-section">
+            <span class="sidebar-section-label">Componentes</span>
+            <a class="sidebar-link" href="/components/">Accionables</a>
+            <a class="sidebar-link" href="/components/">Input / Captura</a>
+            <a class="sidebar-link" href="/components/">Navegacionales</a>
+            <a class="sidebar-link" href="/components/">Informativos</a>
+            <a class="sidebar-link" href="/components/">Contenedores</a>
+            <a class="sidebar-link" href="/components/">Transaccionales</a>
+            <a class="sidebar-link" href="/components/">Overlays / Estados</a>
+            <a class="sidebar-link" href="/components/">Animaciones / Feedback</a>
+          </div>
+
+          <div class="sidebar-section">
+            <span class="sidebar-section-label">Tokens</span>
+            <a class="sidebar-link" href="/tokens/">Spacing</a>
+            <a class="sidebar-link" href="/tokens/">Tipografía</a>
+            <a class="sidebar-link" href="/tokens/">Color</a>
+            <a class="sidebar-link" href="/tokens/">Border Radius</a>
+            <a class="sidebar-link" href="/tokens/">Shadow</a>
+            <a class="sidebar-link" href="/tokens/">Motion</a>
+            <a class="sidebar-link" href="/tokens/">Z-index</a>
+          </div>
+        </nav>
+      </aside>
+
+      <main class="docs-content">
+        <main class="home-layout">
+          <section class="hero">
+            <div class="hero-kicker">Design System · White Label</div>
+            <h1 class="hero-title">FLOW³</h1>
+            <p class="hero-subtitle">
+              Un sistema de diseño construido sobre matemática perceptual.
+              Cada valor tiene una razón. Cada componente tiene una Ley.
+            </p>
+            <div class="hero-actions">
+              <a href="/components/">
+                <button type="button" class="btn-cta">
+                  <span class="gradient-layer" aria-hidden="true"></span>
+                  <span class="overlay-layer" aria-hidden="true"></span>
+                  <span class="content">Explorar componentes</span>
+                </button>
+              </a>
+              <a href="/tokens/">
+                <button type="button" class="btn-cta variant-secondary">
+                  <span class="content">Ver tokens</span>
+                </button>
+              </a>
+            </div>
+          </section>
+
+          <section class="sections-grid" aria-label="Secciones principales">
+            <a href="/foundations/" class="section-card">
+              <h2 class="section-card-title">Fundamentos</h2>
+              <p class="section-card-desc">
+                Las 3 Leyes y 2 Principios que gobiernan cada valor del sistema.
+              </p>
+              <p class="section-card-desc">
+                Ningún valor es arbitrario. Todo tiene una justificación perceptual.
+              </p>
+            </a>
+
+            <a href="/components/" class="section-card">
+              <h2 class="section-card-title">Componentes</h2>
+              <p class="section-card-desc">
+                64 componentes clasificados en 8 categorías, cada uno con categoría,
+                tipo estructural y layer declarado.
+              </p>
+            </a>
+
+            <a href="/tokens/" class="section-card">
+              <h2 class="section-card-title">Tokens</h2>
+              <p class="section-card-desc">
+                Sistema de variables CSS en 3 capas: primitives (L1), semantic (L2)
+                y themes (L3) para marcas.
+              </p>
+            </a>
+
+            <a href="/foundations/" class="section-card">
+              <h2 class="section-card-title">Leyes</h2>
+              <p class="section-card-desc">
+                Las reglas matemáticas que ningún otro design system tiene: progresión
+                perceptual, coherencia fractal y mutación discreta.
+              </p>
+            </a>
+          </section>
+
+          <section class="stats-row" aria-label="Resumen del sistema">
+            <div class="stat-item">
+              <div class="stat-number">64</div>
+              <div class="stat-label">Componentes</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">8</div>
+              <div class="stat-label">Categorías</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">3</div>
+              <div class="stat-label">Capas de tokens</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">2</div>
+              <div class="stat-label">Principios</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">3</div>
+              <div class="stat-label">Leyes</div>
+            </div>
+          </section>
+        </main>
+      </main>
+    </div>
+  </body>
+</html>
